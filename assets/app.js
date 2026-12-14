@@ -28,7 +28,7 @@
   function openM(card){
     last=card;
     var img=card.querySelector('.ph img');
-    document.getElementById('m-img').src=img.getAttribute('src');document.getElementById('m-img').alt=img.alt;
+    document.getElementById('m-img').src=img.getAttribute('data-full')||img.getAttribute('src');document.getElementById('m-img').alt=img.alt;
     document.getElementById('m-lab').textContent=card.querySelector('.lab').textContent;
     document.getElementById('m-name').textContent=card.querySelector('h4').textContent;
     document.getElementById('m-tag').textContent=card.querySelector('.tag').textContent;
