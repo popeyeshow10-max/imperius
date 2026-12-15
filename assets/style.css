@@ -183,3 +183,5 @@ body.mopen{overflow:hidden}
 
 /* 섹션 제목 광학 중앙 보정 (2026-12-15) */
 #factions .sh h2{text-indent:.095em}#worldview .sh h2{text-indent:-.042em}#map .sh h2{text-indent:.063em}#places .sh h2{text-indent:.042em}#monsters .sh h2{text-indent:.105em}
+
+.dlab{position:absolute;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:700;font-size:clamp(6px,1.0cqw,12px);line-height:1.2;letter-spacing:.04em;color:#f1dca6;white-space:nowrap;text-align:center;padding:.08em .35em;background:rgba(8,6,5,.55);border:1px solid rgba(176,141,77,.35);pointer-events:none;z-index:2}
