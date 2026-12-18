@@ -22,10 +22,10 @@ h1 .ko{display:block;margin-top:14px;font:600 clamp(17px,3vw,26px)/1.3 var(--ser
 /* sections */
 .sec{max-width:1180px;margin:0 auto;padding:72px 20px 20px}
 .sh{text-align:center;margin-bottom:34px}
-.sh .no{display:block;font:600 14px/1 "Cinzel",serif;color:var(--gold);letter-spacing:.4em;padding-left:.4em;margin-bottom:10px}
-.sh h2{margin:0;font:700 clamp(26px,4.4vw,38px)/1.2 var(--serif);color:var(--gold2);letter-spacing:.2em;padding-left:.2em}
-.sh h2::after{content:"";display:block;width:120px;height:9px;margin:14px auto 12px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 46%,transparent 46%,transparent 54%,var(--gold) 54%,var(--gold) 70%,transparent);background-size:100% 1px;background-repeat:no-repeat;background-position:center;position:relative;transform:translateX(-.1em)}
+.sh .no{display:block;font:600 14px/1 "Cinzel",serif;color:var(--gold);letter-spacing:.4em;padding-left:.4em;margin-bottom:10px;position:relative;left:-1px}
+.sh h2{margin:0;font:700 clamp(26px,4.4vw,38px)/1.2 var(--serif);color:var(--gold2);letter-spacing:.2em;padding-left:.2em;position:relative;left:-1px}
 .sh p{margin:0;color:var(--dim);font-size:14px}
+.sh p::before{content:"";display:block;width:120px;height:9px;margin:14px auto 12px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 46%,transparent 46%,transparent 54%,var(--gold) 54%,var(--gold) 70%,transparent);background-size:100% 1px;background-repeat:no-repeat;background-position:center}
 .sub{font:700 18px/1.4 var(--serif);color:var(--gold2);margin:40px 0 14px;letter-spacing:.08em}
 /* factions */
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -128,7 +128,6 @@ footer p{margin:4px 0}.fine{font-size:12.5px}
 .pcard:hover .more-hint{text-decoration:underline}
 /* 던전 */
 .sh.big h2{font-size:clamp(40px,8vw,68px);letter-spacing:.3em;padding-left:.3em}
-.sh.big h2::after{transform:translateX(-.15em)}
 .sh.big .no{font-size:18px}
 .dungeon{border-top:1px solid var(--line);margin-top:30px}
 .dintro{max-width:760px;margin:0 auto 10px;text-align:center}.dintro p{margin:0 0 8px;color:#cbc4b8;font-size:15px}
