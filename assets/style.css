@@ -173,6 +173,7 @@ body.mopen{overflow:hidden}
 .rlab.cont{color:#e9dcc0;letter-spacing:.22em;background:rgba(8,6,5,.5)}
 .rlab.lng{white-space:normal;width:17cqw}
 .pmk{position:absolute;transform:translate(-50%,-50%);width:clamp(4px,.85cqw,10px);height:clamp(4px,.85cqw,10px);border-radius:50%;background:#f2c14e;border:1px solid #1a1006;outline:1px solid rgba(242,193,78,.55);z-index:3}
+.frame.hasimg{aspect-ratio:16/9}
 .frame.hasimg::before{display:none}
 .frame .pimg{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;display:block}
 .frame.hasimg .cap{left:9px;right:9px;bottom:9px;padding:22px 12px 7px;background:linear-gradient(transparent,rgba(5,4,6,.82) 60%)}
@@ -183,5 +184,3 @@ body.mopen{overflow:hidden}
 
 /* 섹션 제목 광학 중앙 보정 (2026-12-15) */
 #factions .sh h2{text-indent:.095em}#worldview .sh h2{text-indent:-.042em}#map .sh h2{text-indent:.063em}#places .sh h2{text-indent:.042em}#monsters .sh h2{text-indent:.105em}
-
-.dlab{position:absolute;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:700;font-size:clamp(6px,1.0cqw,12px);line-height:1.2;letter-spacing:.04em;color:#f1dca6;white-space:nowrap;text-align:center;padding:.08em .35em;background:rgba(8,6,5,.55);border:1px solid rgba(176,141,77,.35);pointer-events:none;z-index:2}
