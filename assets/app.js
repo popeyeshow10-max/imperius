@@ -558,6 +558,53 @@
     else { startBgm(true); }
   }
 
+
+  /* ===== v1251 IMPERIUS 입장 게이트: 입장 클릭(사용자 제스처) 안에서 즉시 BGM 재생 ===== */
+  var impGate=document.getElementById('imp-gate');
+  var impGateOpen=false;
+  function impGateEntered(){ try{ return sessionStorage.getItem('imperius-entered')==='1'; }catch(_){ return false; } }
+  function impGateDismiss(animate){
+    document.documentElement.classList.remove('imp-gate-lock');
+    document.documentElement.classList.add('imp-entered');
+    if(!impGate)return;
+    if(!animate){ impGate.style.display='none'; return; }
+    impGate.classList.add('opening');
+    impGate.setAttribute('aria-hidden','true');
+    setTimeout(function(){ if(impGate) impGate.style.display='none'; }, 820);
+  }
+  function impGateEnter(){
+    if(impGateOpen)return;
+    impGateOpen=true;
+    /* 동기 재생: await/타이머 없이 클릭 핸들러 안에서 바로 호출 */
+    if(bgmAudio){
+      if(bgmFadeTimer){clearInterval(bgmFadeTimer);bgmFadeTimer=null;}
+      try{ bgmAudio.muted=false; bgmAudio.volume=BGM_TARGET; }catch(_){}
+      var gp=null;
+      try{ gp=bgmAudio.play(); }catch(_){}
+      if(gp&&typeof gp.then==='function'){
+        gp.then(function(){ bgmOn=true; updateBgmUi(); disarmBgmGesture(); })
+          .catch(function(){ bgmOn=false; updateBgmUi(); armBgmGesture(); });
+      }
+    }
+    bgmOn=true; userMuted=false;
+    bgmSavePref('on');
+    updateBgmUi();
+    try{ sessionStorage.setItem('imperius-entered','1'); }catch(_){}
+    impGateDismiss(true);
+  }
+  if(impGate){
+    if(impGateEntered()||document.documentElement.classList.contains('imp-entered')){
+      impGateOpen=true;
+      impGateDismiss(false);
+    }else{
+      document.documentElement.classList.add('imp-gate-lock');
+      impGate.addEventListener('click',impGateEnter);
+      impGate.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){ e.preventDefault(); impGateEnter(); }
+      });
+    }
+  }
+
   route();
   onScroll();
 })();

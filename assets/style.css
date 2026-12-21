@@ -512,3 +512,63 @@ body.crimson .secret-note{animation:sn-in .5s ease both}
 @media (min-width:861px){.map-legend .map-zoom-legend{display:none}}
 /* 장소 모달이 떠 있을 때 하단 플로팅 버튼이 관련 인물 칩을 가리지 않게 */
 body.popen .fabs{display:none}
+
+/* ===== v1251 IMPERIUS 입장 게이트: 흑요석 고딕 양여닫이 성문 + 중앙 황실 봉인 ===== */
+html.imp-gate-lock,html.imp-gate-lock body{overflow:hidden!important;height:100%}
+html.imp-entered .imp-gate{display:none!important}
+.imp-gate{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;background:transparent}
+.gate-door{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 50%,rgba(150,110,50,.13),rgba(150,110,50,0) 70%),
+    linear-gradient(160deg,#120f14 0%,#0b090d 48%,#08070b 100%);
+  box-shadow:inset 0 0 140px rgba(0,0,0,.75);
+  transition:transform .78s cubic-bezier(.76,0,.24,1);
+  will-change:transform}
+.gate-door::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px 120px)}
+.gate-door-l{left:0}
+.gate-door-r{right:0}
+.gate-door-r{background:
+    radial-gradient(ellipse 90% 60% at 0% 50%,rgba(150,110,50,.13),rgba(150,110,50,0) 70%),
+    linear-gradient(200deg,#120f14 0%,#0b090d 48%,#08070b 100%)}
+.gate-inlay{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gate-door-l{border-right:1px solid rgba(201,164,92,.28)}
+.gate-door-r{border-left:1px solid rgba(201,164,92,.28)}
+.gate-seam{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;pointer-events:none;z-index:3;
+  background:linear-gradient(180deg,rgba(226,201,143,0) 0%,rgba(226,201,143,.55) 18%,rgba(255,236,190,.95) 50%,rgba(226,201,143,.55) 82%,rgba(226,201,143,0) 100%);
+  box-shadow:0 0 14px 2px rgba(226,190,120,.35),0 0 60px 10px rgba(176,141,77,.16);
+  transition:opacity .22s ease}
+.gate-seal{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);
+  appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:0;color:#e6cd95;
+  transition:opacity .22s ease,transform .22s ease}
+.gate-seal-disc{position:relative;display:block;width:clamp(168px,22vw,236px);aspect-ratio:1;border-radius:50%;
+  box-shadow:0 14px 40px rgba(0,0,0,.8),0 0 0 6px rgba(8,7,11,.85),0 0 0 7px rgba(176,141,77,.35);
+  animation:gateSealBreath 3.6s ease-in-out infinite;transition:filter .3s}
+.gate-seal-svg{display:block;width:100%;height:100%}
+.gate-seal-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font:600 clamp(15px,1.6vw,18px)/1 "Noto Serif KR",serif;letter-spacing:.34em;padding-left:.34em;white-space:nowrap;
+  color:#ecd6a0;text-shadow:0 1px 2px #000,0 0 12px rgba(201,164,92,.55)}
+@keyframes gateSealBreath{
+  0%,100%{box-shadow:0 14px 40px rgba(0,0,0,.8),0 0 0 6px rgba(8,7,11,.85),0 0 0 7px rgba(176,141,77,.32),0 0 18px 2px rgba(201,164,92,.16)}
+  50%{box-shadow:0 14px 40px rgba(0,0,0,.8),0 0 0 6px rgba(8,7,11,.85),0 0 0 7px rgba(226,201,143,.62),0 0 42px 8px rgba(214,176,104,.36)}
+}
+.gate-seal:hover .gate-seal-disc,.gate-seal:focus-visible .gate-seal-disc{filter:brightness(1.18)}
+.gate-seal:focus-visible{outline:none}
+/* 열림: 봉인이 번쩍이며 사라지고, 좌우 성문이 바깥으로 갈라짐 */
+.imp-gate.opening{pointer-events:none;cursor:default}
+.imp-gate.opening .gate-seal{opacity:0;transform:translate(-50%,-50%) scale(1.12)}
+.imp-gate.opening .gate-seal-disc{animation:none;filter:brightness(1.9)}
+.imp-gate.opening .gate-seam{opacity:0}
+.imp-gate.opening .gate-door-l{transform:translateX(-102%)}
+.imp-gate.opening .gate-door-r{transform:translateX(102%)}
+@media (max-width:600px){
+  .gate-seal-disc{width:clamp(150px,46vw,190px)}
+  .gate-inlay{opacity:.9}
+}
+@media (prefers-reduced-motion:reduce){
+  .gate-seal-disc{animation:none}
+  .gate-door,.gate-seal{transition-duration:.3s}
+}
