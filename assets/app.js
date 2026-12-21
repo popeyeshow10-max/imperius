@@ -329,7 +329,13 @@
   }
   if(modeBtn){
     modeBtn.addEventListener('click',function(){
-      setCrimson(!document.body.classList.contains('crimson'));
+      var on=!document.body.classList.contains('crimson');
+      setCrimson(on);
+      if(typeof showToast==='function'){
+        showToast(on?'금지된 기록 열람 중 — 세력·세계관·거점의 이면 주석이 공개됐다':'신정국 공식 기록으로 복귀');
+        clearTimeout(toastTimer);
+        toastTimer=setTimeout(function(){toast.hidden=true},3200);
+      }
     });
   }
 

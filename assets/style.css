@@ -386,3 +386,20 @@ body.crimson .cnote{display:block}
 @media (prefers-reduced-motion:reduce){
   .wmap .pmk::after,.fab-bgm.on .bgm-ic{animation:none}
 }
+
+/* ===== 이면 기록(금지된 기록) 도시어 ===== */
+.secret-banner{display:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-width:860px;margin:-10px auto 26px;padding:10px 16px;text-align:center;font-size:13.5px;line-height:1.6;color:#f1d3d8;border:1px solid rgba(196,59,78,.5);border-left:3px solid #c43b4e;background:linear-gradient(90deg,rgba(120,20,34,.32),rgba(60,12,20,.22))}
+body.crimson .secret-banner{display:flex!important;animation:sn-in .45s ease both}
+.secret-note{margin-top:12px;padding:10px 12px 11px 13px;border:1px solid rgba(196,59,78,.36);border-left:3px solid #c43b4e;background:rgba(96,16,30,.26);color:#f0d4d8;text-align:left}
+body.crimson .secret-note{animation:sn-in .5s ease both}
+.sn-lab{display:inline-block;flex-shrink:0;font:700 10.5px/1 var(--sans);letter-spacing:.14em;color:#f6bcc4;border:1px solid rgba(234,132,146,.6);border-radius:999px;padding:4px 8px;background:rgba(184,50,68,.22)}
+.secret-note .sn-lab{margin-bottom:8px}
+.secret-note p,.fcard .secret-note p,.mi .secret-note p{margin:0 0 6px!important;font-size:13.4px!important;line-height:1.7!important;color:#f0d4d8!important}
+.secret-note p:last-child{margin-bottom:0!important}
+.timeline .secret-note{margin-top:10px}
+.plc .secret-note{margin:9px 0 0}
+.plc.wide .secret-note,.plc.wide .rel-row{grid-column:2}
+.mi .secret-note{margin-top:10px}
+@keyframes sn-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:600px){.secret-banner{flex-direction:column;gap:7px;font-size:12.8px;padding:10px 12px}.secret-note p{font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){body.crimson .secret-note,body.crimson .secret-banner{animation:none}}
