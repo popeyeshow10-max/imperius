@@ -378,3 +378,136 @@ body.crimson .secret-note{animation:sn-in .5s ease both}
 @keyframes sn-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:600px){.secret-banner{flex-direction:column;gap:7px;font-size:12.8px;padding:10px 12px}.secret-note p{font-size:13px!important}}
 @media (prefers-reduced-motion:reduce){body.crimson .secret-note,body.crimson .secret-banner{animation:none}}
+
+/* ============================================================
+   v1248 · #2 히어로 일러스트 중심 + 프롤로그 웹툰 흐름
+   ============================================================ */
+.hero{min-height:calc(100svh - 96px)}
+.hero::after{background:linear-gradient(180deg,rgba(9,8,12,.18) 0,rgba(9,8,12,0) 18%,rgba(9,8,12,0) 62%,rgba(9,8,12,.42) 82%,rgba(9,8,12,.92) 100%)}
+.hero::before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,70%);height:1px;background:linear-gradient(90deg,transparent,rgba(226,201,143,.75),transparent);z-index:3}
+.hero-in{margin-top:52vh;padding:28px 22px 40px}
+.hero-in .eyebrow{margin-bottom:12px;text-shadow:0 2px 10px #000}
+.hero-in h1{margin-bottom:0}
+.hero-in h1 .en{text-shadow:0 4px 28px rgba(0,0,0,.95),0 0 60px rgba(0,0,0,.6)}
+.hero-cta{margin-top:22px}
+.hero-cta .btn-primary,.hero-cta .btn-ghost{padding:9px 20px;font-size:13.5px}
+.hero-cta .btn-ghost{background:rgba(9,8,12,.5)}
+.hero-scroll{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;color:rgba(226,201,143,.85);font:400 22px/1 var(--sans);text-decoration:none;text-shadow:0 2px 8px #000;animation:heroBob 2.6s ease-in-out infinite}
+@keyframes heroBob{0%,100%{transform:translate(-50%,0);opacity:.55}50%{transform:translate(-50%,5px);opacity:1}}
+.hero-lore{max-width:820px;margin:0 auto;padding:40px 22px 6px;text-align:center}
+.hero-lore .hook{font-size:clamp(14px,1.8vw,16px);line-height:1.9;color:#c9c2b4}
+
+/* 프롤로그 웹툰 쇼케이스 */
+.wt-sec{padding-top:30px}
+.wt-banner{grid-template-columns:250px minmax(0,1fr) auto auto;gap:28px;padding:24px 30px;border:1px solid rgba(var(--gold-rgb),.85);box-shadow:0 0 0 5px var(--bg),0 0 0 6px rgba(var(--gold-rgb),.35),0 24px 60px rgba(0,0,0,.55);background:linear-gradient(180deg,#15121b,#0c0a10)}
+.wt-bg{opacity:.3;filter:blur(2px) saturate(1.15)}
+.wt-banner::after{background:linear-gradient(90deg,rgba(9,8,12,.62) 0%,rgba(9,8,12,.8) 45%,rgba(9,8,12,.6) 100%)}
+.wt-thumb{aspect-ratio:3/4;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.wt-thumb img{object-position:center 14%}
+.wt-copy strong{font-size:clamp(26px,3vw,34px);letter-spacing:.14em;color:var(--gold2)}
+.wt-copy p{font-size:15px;font-family:var(--serif);line-height:1.8}
+.wt-strip{position:relative;z-index:1;display:flex;gap:10px}
+.wt-strip img{width:112px;aspect-ratio:3/4;object-fit:cover;object-position:center 30%;border:1px solid rgba(var(--gold-rgb),.6);box-shadow:0 8px 22px rgba(0,0,0,.6);transition:transform .3s ease}
+.wt-strip img:nth-child(2){transform:translateY(10px)}
+.wt-banner:hover .wt-strip img:nth-child(1){transform:translateY(-4px)}
+.wt-banner:hover .wt-strip img:nth-child(2){transform:translateY(4px)}
+.wt-banner:hover .wt-strip img:nth-child(3){transform:translateY(-4px)}
+.wt-go{padding:11px 20px}
+
+/* ============================================================
+   v1248 · #3 스크롤 강약 조절 + 제국풍 구분선
+   ============================================================ */
+/* 중심 장면: 6대 세력 */
+#page-factions .sec{padding-top:76px}
+#factions .sh{margin-bottom:46px}
+#factions .sh h2{font-size:clamp(30px,4.8vw,44px)}
+#factions .fgrid{gap:24px}
+#factions .fcard{padding:30px 26px 24px;border-color:rgba(var(--gold-rgb),.28);box-shadow:inset 0 0 0 4px rgba(9,8,12,.6),inset 0 0 0 5px rgba(var(--gold-rgb),.14),0 18px 44px rgba(0,0,0,.35)}
+/* 중심 장면: 탈베르 월드맵 */
+#map{max-width:1320px;padding-top:76px}
+#map .sh{margin-bottom:42px}
+#map .sh h2{font-size:clamp(30px,4.8vw,44px)}
+#map .mapframe{padding:12px;border-color:rgba(var(--gold-rgb),.9);background:linear-gradient(180deg,#13111a,#0b0a0f);box-shadow:0 0 0 6px var(--bg),0 0 0 7px rgba(var(--gold-rgb),.38),0 30px 80px rgba(0,0,0,.6)}
+#map .mapframe::before,#map .mapframe::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--gold2);pointer-events:none;z-index:2}
+#map .mapframe::before{left:-7px;top:-7px;border-right:0;border-bottom:0}
+#map .mapframe::after{right:-7px;bottom:-7px;border-left:0;border-top:0}
+/* 목록 구역: 장소·던전·인물·몬스터는 단정하고 촘촘하게 */
+#places,#dungeon{padding-top:40px}
+#places .sh,#dungeon .sh,#people .sh,#monsters .sh{margin-bottom:26px}
+#places .sh h2,#dungeon .sh h2{font-size:clamp(23px,3.6vw,30px);letter-spacing:.16em}
+/* 제국풍 구분선: 얇은 금선 + 마름모 */
+.hero-lore::before,#places>.sh::before,#dungeon>.sh::before,.tiles::before{content:"";display:block;width:min(420px,72%);height:9px;margin:0 auto 40px;background:linear-gradient(90deg,transparent,rgba(var(--gold-rgb),.85) 38%,rgba(var(--gold-rgb),.85) 47%,transparent 47%,transparent 53%,rgba(var(--gold-rgb),.85) 53%,rgba(var(--gold-rgb),.85) 62%,transparent) center/100% 1px no-repeat,linear-gradient(45deg,var(--gold2),var(--gold2)) center/6px 6px no-repeat}
+.hero-lore::before{margin-bottom:26px}
+#places>.sh::before,#dungeon>.sh::before{margin-bottom:34px}
+.tiles{position:relative;padding-top:40px}
+/* 은은한 스크롤 등장 */
+.rv-soft{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv-soft.rv-in{opacity:1;transform:none}
+#map .mapframe.rv-soft{transform:translateY(22px) scale(.985)}
+#map .mapframe.rv-soft.rv-in{transform:none}
+
+/* ============================================================
+   v1248 · #4 장소 스포트라이트 모달 (지도 → 장소 → 인물 → 장소)
+   ============================================================ */
+.pmodal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:22px}
+.pmodal[hidden]{display:none}
+.pdlg{position:relative;z-index:1;width:fit-content;max-width:min(1180px,100%);min-width:min(760px,100%);max-height:calc(100vh - 44px);overflow:auto;background:linear-gradient(180deg,#14121a,#0b0a0f);border:1px solid var(--gold);box-shadow:0 0 0 5px rgba(9,8,12,.9),0 0 0 6px rgba(var(--gold-rgb),.35),0 30px 90px #000;animation:pmIn .28s ease both}
+@keyframes pmIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.pdlg .mclose{z-index:3}
+.pm-img{background:#000;border-bottom:1px solid rgba(var(--gold-rgb),.45)}
+.pm-img img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 330px);margin:0 auto;object-fit:contain}
+.pm-info{padding:18px 26px 22px;text-align:center}
+.pm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pm-desc p{margin:0 0 6px;font-family:var(--serif);font-size:15.5px;line-height:1.8;color:#d6cfc1}
+.pm-desc p:last-child{margin-bottom:0}
+.pm-rel{margin-top:16px;padding-top:14px;border-top:1px solid rgba(var(--gold-rgb),.25)}
+.pm-rel-lab{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.22em;color:var(--gold);margin-bottom:12px}
+.pm-chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pm-chip{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border:1px solid rgba(var(--gold-rgb),.6);background:rgba(9,8,12,.6);color:#efe6cf;cursor:pointer;transition:.2s;text-align:left}
+.pm-chip:hover,.pm-chip:focus-visible{border-color:var(--gold2);background:rgba(var(--gold-rgb),.18);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.pm-chip img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid rgba(var(--gold-rgb),.8)}
+.pm-chip .pm-cn{display:block;font:700 14.5px/1.3 var(--serif);color:#f3ead4}
+.pm-chip .pm-cf{display:block;margin-top:2px;font-size:11.5px;color:var(--gold2);letter-spacing:.04em}
+.m-back-place{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border:1px solid rgba(var(--gold-rgb),.75);background:rgba(var(--gold-rgb),.14);color:var(--gold2);font:600 12.5px/1.1 var(--sans);cursor:pointer;transition:.2s;white-space:nowrap}
+.m-back-place[hidden]{display:none}
+.m-back-place:hover{background:var(--gold);color:#120d08}
+.modal.from-place .mnav,.modal.from-place .mmob-nav{display:none!important}
+.mtop{flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .wt-banner{grid-template-columns:210px minmax(0,1fr) auto}
+  .wt-strip{display:none}
+}
+@media (max-width:860px){
+  .hero{min-height:calc(100svh - 120px)}
+  .hero-in{margin-top:44vh;padding:24px 16px 40px}
+  .hero-lore{padding-top:32px}
+  .wt-banner{grid-template-columns:1fr;gap:14px;padding:16px}
+  .wt-thumb{aspect-ratio:16/10;max-width:100%}
+  .wt-thumb img{object-position:center 20%}
+  #map .mapframe{padding:6px}
+  #factions .fcard{padding:22px 18px 18px}
+  .pmodal{padding:0;align-items:stretch}
+  .pdlg{width:100%;max-height:100vh;height:100%;border:0;box-shadow:none}
+  .pm-img img{max-height:none}
+  .pm-info{padding:16px 14px 26px}
+  .pm-desc p{font-size:14.5px}
+  .pm-chips{gap:8px}
+  .pm-chip{padding:4px 12px 4px 4px}
+  .pm-chip img{width:38px;height:38px}
+  .m-back-place{order:-1;width:100%;justify-content:center;padding:8px 11px;margin-bottom:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-scroll,.pdlg{animation:none}
+  .rv-soft{opacity:1;transform:none;transition:none}
+}
+.tiles::before{grid-column:1/-1;margin-bottom:0}
+.wt-badge{white-space:nowrap}
+@media (max-width:1180px) and (min-width:1001px){.wt-strip img{width:92px}}
+/* v1248 모바일에서 '지도 크게 보기' 버튼이 그라이프 첨탑 핀을 가리지 않도록 범례 줄로 이동 */
+.map-legend .map-zoom-legend{position:static;order:3;margin-left:auto;padding:5px 10px;font-size:12px}
+.map-legend .lg-hint{margin-left:0;width:100%}
+@media (max-width:860px){.mapframe > .map-zoom-btn{display:none}}
+@media (min-width:861px){.map-legend .map-zoom-legend{display:none}}
+/* 장소 모달이 떠 있을 때 하단 플로팅 버튼이 관련 인물 칩을 가리지 않게 */
+body.popen .fabs{display:none}

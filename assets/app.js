@@ -109,29 +109,29 @@
 
   /* ===== 인터랙티브 월드맵 핀 23곳 ===== */
   var PINS=[
-    {x:51.3,y:44.5,t:'수도 에를란 · 중앙 권역',s:'성(聖) 아우렐 신정국 수도',c:'리베르티드',k:'gold'},
-    {x:11.7,y:34.4,t:'발트헤임 연합 제국',s:'서쪽 바깥 변경 · 세베린의 기지',c:'세베린',k:'gold'},
-    {x:12.1,y:54.0,t:'에스텔 병기 공방',s:'총책임자 셀레네 · 병기·메카 공방',c:'셀레네',k:'gold'},
-    {x:48.0,y:12.8,t:'북부 슈탈',s:'하겐부르크 요새 · 서열 1위 카이렌',c:'카이렌',k:'gold'},
-    {x:29.0,y:15.5,t:'북서 투렌',s:'메르텐 탑 · 서열 6위 엘비라',c:'엘비라',k:'gold'},
-    {x:67.3,y:15.4,t:'북동 라우던',s:'살롱 샤를로트 · 서열 8위 미라벨',c:'미라벨',k:'gold'},
-    {x:55.6,y:24.8,t:'중부 오스텐',s:'성 오트마르 수도원 · 서열 5위 모르간트',c:'모르간트',k:'gold'},
-    {x:79.0,y:31.8,t:'동부 카르센',s:'에르켄성 · 서열 2위 실베르트',c:'실베르트',k:'gold'},
-    {x:35.6,y:28.0,t:'서부 피엘렌 수렵림',s:'브룬발트 산장 · 서열 10위 하슬',c:'하슬',k:'gold'},
-    {x:65.5,y:54.6,t:'동남 헤르비크령',s:'리젠호프성 · 서열 3위 벨사라',c:'벨사라',k:'gold'},
-    {x:70.1,y:68.5,t:'남동 페르젠',s:'볼켄 저택 · 서열 4위 제르카인',c:'제르카인',k:'gold'},
-    {x:30.2,y:58.6,t:'남서 드로벤',s:'아우레움 투기장 · 서열 7위 레오폴드',c:'레오폴드',k:'gold'},
-    {x:42.1,y:73.2,t:'남부 세디안',s:'베르니크 저수궁 · 서열 9위 솔란',c:'솔란',k:'gold'},
-    {x:78.9,y:14.2,t:'그라이프 첨탑',s:'레이드 SSS · 수호자 폭풍의 아즈말',c:'폭풍의 아즈말',k:'dung'},
-    {x:30.1,y:19.8,t:'그림멜 대공동',s:'레이드 SSS · 수호자 거신 켈트',c:'거신 켈트',k:'dung'},
-    {x:28.2,y:34.4,t:'알바렌 정원',s:'레이드 SSS · 수호자 시든 나쉬',c:'시든 나쉬',k:'dung'},
-    {x:33.7,y:41.5,t:'미메른 성소',s:'레이드 SSS · 수호자 뿌리의 어미 브리겐',c:'뿌리의 어미 브리겐',k:'dung'},
-    {x:58.5,y:13.8,t:'히엘마르 빙폭',s:'던전 A~S급 · 서리의 유른',c:'서리의 유른',k:'dung'},
-    {x:88.0,y:52.0,t:'콜그룬트 잿불 협곡',s:'던전 S~SS급 · 이그나토르',c:'이그나토르',k:'dung'},
-    {x:82.8,y:70.2,t:'네벨린 소택',s:'던전 C~B급 · 로운델',c:'로운델',k:'dung'},
-    {x:87.3,y:80.5,t:'바르크하임 수로',s:'던전 B~A급 · 수문장 카브로',c:'수문장 카브로',k:'dung'},
-    {x:52.6,y:76.2,t:'셰르바란 갱도',s:'던전 E~D급 · 솔트퀸',c:'솔트퀸',k:'dung'},
-    {x:46.8,y:88.7,t:'아스카론 폐허',s:'던전 D~C급 · 모래바람의 카사르',c:'모래바람의 카사르',k:'dung'}
+    {x:51.3,y:44.5,t:'수도 에를란 · 중앙 권역',place:'에를란',s:'성(聖) 아우렐 신정국 수도',c:'리베르티드',k:'gold'},
+    {x:11.7,y:34.4,t:'발트헤임 연합 제국',place:'발트헤임 연합 제국',s:'서쪽 바깥 변경 · 세베린의 기지',c:'세베린',k:'gold'},
+    {x:12.1,y:54.0,t:'에스텔 병기 공방',place:'에스텔 병기 공방',s:'총책임자 셀레네 · 병기·메카 공방',c:'셀레네',k:'gold'},
+    {x:48.0,y:12.8,t:'북부 슈탈',place:'하겐부르크 요새',s:'하겐부르크 요새 · 서열 1위 카이렌',c:'카이렌',k:'gold'},
+    {x:29.0,y:15.5,t:'북서 투렌',place:'메르텐 탑',s:'메르텐 탑 · 서열 6위 엘비라',c:'엘비라',k:'gold'},
+    {x:67.3,y:15.4,t:'북동 라우던',place:'살롱 샤를로트',s:'살롱 샤를로트 · 서열 8위 미라벨',c:'미라벨',k:'gold'},
+    {x:55.6,y:24.8,t:'중부 오스텐',place:'성 오트마르 수도원',s:'성 오트마르 수도원 · 서열 5위 모르간트',c:'모르간트',k:'gold'},
+    {x:79.0,y:31.8,t:'동부 카르센',place:'에르켄성',s:'에르켄성 · 서열 2위 실베르트',c:'실베르트',k:'gold'},
+    {x:35.6,y:28.0,t:'서부 피엘렌 수렵림',place:'브룬발트 산장',s:'브룬발트 산장 · 서열 10위 하슬',c:'하슬',k:'gold'},
+    {x:65.5,y:54.6,t:'동남 헤르비크령',place:'리젠호프성',s:'리젠호프성 · 서열 3위 벨사라',c:'벨사라',k:'gold'},
+    {x:70.1,y:68.5,t:'남동 페르젠',place:'볼켄 저택',s:'볼켄 저택 · 서열 4위 제르카인',c:'제르카인',k:'gold'},
+    {x:30.2,y:58.6,t:'남서 드로벤',place:'아우레움 투기장',s:'아우레움 투기장 · 서열 7위 레오폴드',c:'레오폴드',k:'gold'},
+    {x:42.1,y:73.2,t:'남부 세디안',place:'베르니크 저수궁',s:'베르니크 저수궁 · 서열 9위 솔란',c:'솔란',k:'gold'},
+    {x:78.9,y:14.2,t:'그라이프 첨탑',place:'그라이프 첨탑',s:'레이드 SSS · 수호자 폭풍의 아즈말',c:'폭풍의 아즈말',k:'dung'},
+    {x:30.1,y:19.8,t:'그림멜 대공동',place:'그림멜 대공동',s:'레이드 SSS · 수호자 거신 켈트',c:'거신 켈트',k:'dung'},
+    {x:28.2,y:34.4,t:'알바렌 정원',place:'알바렌 정원',s:'레이드 SSS · 수호자 시든 나쉬',c:'시든 나쉬',k:'dung'},
+    {x:33.7,y:41.5,t:'미메른 성소',place:'미메른 성소',s:'레이드 SSS · 수호자 뿌리의 어미 브리겐',c:'뿌리의 어미 브리겐',k:'dung'},
+    {x:58.5,y:13.8,t:'히엘마르 빙폭',place:'히엘마르 빙폭',s:'던전 A~S급 · 서리의 유른',c:'서리의 유른',k:'dung'},
+    {x:88.0,y:52.0,t:'콜그룬트 잿불 협곡',place:'콜그룬트 잿불 협곡',s:'던전 S~SS급 · 이그나토르',c:'이그나토르',k:'dung'},
+    {x:82.8,y:70.2,t:'네벨린 소택',place:'네벨린 소택',s:'던전 C~B급 · 로운델',c:'로운델',k:'dung'},
+    {x:87.3,y:80.5,t:'바르크하임 수로',place:'바르크하임 수로',s:'던전 B~A급 · 수문장 카브로',c:'수문장 카브로',k:'dung'},
+    {x:52.6,y:76.2,t:'셰르바란 갱도',place:'셰르바란 갱도',s:'던전 E~D급 · 솔트퀸',c:'솔트퀸',k:'dung'},
+    {x:46.8,y:88.7,t:'아스카론 폐허',place:'아스카론 폐허',s:'던전 D~C급 · 모래바람의 카사르',c:'모래바람의 카사르',k:'dung'}
   ];
   var wmap=document.getElementById('wmap'), mapTip=document.getElementById('map-tip');
   if(wmap&&mapTip){
@@ -140,9 +140,9 @@
       b.type='button';
       b.className='pmk'+(p.k==='dung'?' pmk-dung':'');
       b.style.left=p.x+'%';b.style.top=p.y+'%';
-      b.setAttribute('aria-label',p.t+' — '+p.c+' 자세히 보기');
+      b.setAttribute('aria-label',p.t+' 장소 크게 보기');
       function showTip(){
-        mapTip.innerHTML='<strong>'+p.t+'</strong><span>'+p.s+'</span><small>클릭해서 '+p.c+' 보기</small>';
+        mapTip.innerHTML='<strong>'+p.t+'</strong><span>'+p.s+'</span><small>클릭해서 장소 크게 보기</small>';
         mapTip.style.left=p.x+'%';mapTip.style.top=p.y+'%';
         mapTip.className='map-tip'+(p.y<26?' below':'')+(p.x>76?' left':(p.x<22?' right':''));
         mapTip.hidden=false;
@@ -154,11 +154,92 @@
       b.addEventListener('blur',hideTip);
       b.addEventListener('click',function(){
         hideTip();
-        if(charMap[p.c])openM(charMap[p.c]);
+        openPlace(p);
       });
       wmap.appendChild(b);
     });
   }
+
+
+  /* ===== v1248 장소 스포트라이트: 지도 핀 → 장소 크게 보기 → 관련 인물 → 장소로 돌아가기 ===== */
+  var pmodal=document.getElementById('pmodal'), pmLast=null, pmCurrent=null, fromPlace=null;
+  var backBtn=document.getElementById('m-back-place');
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+  function findPlace(p){
+    var list=Array.prototype.slice.call(document.querySelectorAll('.plc, .dcard'));
+    var hit=list.filter(function(el){var im=el.querySelector('img');return im&&txt(im)===''&&im.alt===p.place});
+    if(!hit.length){
+      /* 발트헤임 연합 제국 핀: 같은 카드에 묶인 인물(세베린)의 장소 카드 */
+      hit=list.filter(function(el){return (el.getAttribute('data-chars')||'').split(',').map(function(x){return x.trim()}).indexOf(p.c)>=0});
+    }
+    return hit[0]||null;
+  }
+  function placeData(p){
+    var el=findPlace(p);
+    if(!el)return null;
+    var im=el.querySelector('img');
+    var d={img:im.getAttribute('src'),alt:im.alt,chars:[],desc:[]};
+    d.chars=(el.getAttribute('data-chars')||'').split(',').map(function(x){return x.trim()}).filter(Boolean);
+    if(el.classList.contains('dcard')){
+      ['.boss','.boss2'].forEach(function(sel){var t=txt(el.querySelector(sel));if(t)d.desc.push(t)});
+      var ps=el.querySelectorAll(':scope > p:not(.boss):not(.boss2)');
+      Array.prototype.forEach.call(ps,function(x){var t=txt(x);if(t)d.desc.push(t)});
+    }else{
+      ['.one','.more'].forEach(function(sel){var t=txt(el.querySelector(sel));if(t)d.desc.push(t)});
+    }
+    /* 지도 아래 기존 지역 설명(에를란·발트헤임 연합 제국) */
+    Array.prototype.forEach.call(document.querySelectorAll('#map .mapinfo .mi'),function(mi){
+      var h=txt(mi.querySelector('h3'));
+      if(h&&(p.t.indexOf(h)===0||p.place===h)){var t=txt(mi.querySelector('p'));if(t&&d.desc.indexOf(t)<0)d.desc.unshift(t)}
+    });
+    return d;
+  }
+  function openPlace(p,keepFocus){
+    var d=placeData(p);
+    if(!d||!pmodal){ if(charMap[p.c])openM(charMap[p.c]); return; }
+    pmCurrent=p;
+    if(!keepFocus)pmLast=document.activeElement;
+    var img=document.getElementById('pm-img');
+    img.src=d.img;img.alt=d.alt;
+    document.getElementById('pm-name').textContent=d.alt;
+    var desc=document.getElementById('pm-desc');desc.innerHTML='';
+    d.desc.forEach(function(t){var pe=document.createElement('p');pe.textContent=t;desc.appendChild(pe)});
+    var chips=document.getElementById('pm-chips');chips.innerHTML='';
+    d.chars.forEach(function(name){
+      var card=charMap[name];if(!card)return;
+      var ci=card.querySelector('.ph img');
+      var b=document.createElement('button');b.type='button';b.className='pm-chip';
+      b.dataset.pmChar=name;b.setAttribute('aria-label',name+' 자세히 보기');
+      var lab=card.querySelector('.ph .lab');
+      b.innerHTML='<img src="'+ci.getAttribute('src')+'" alt="" loading="lazy"><span><span class="pm-cn"></span><span class="pm-cf"></span></span>';
+      b.querySelector('.pm-cn').textContent=name;
+      b.querySelector('.pm-cf').textContent=txt(lab);
+      chips.appendChild(b);
+    });
+    document.getElementById('pm-rel').hidden=!chips.children.length;
+    pmodal.hidden=false;pmodal.setAttribute('aria-hidden','false');document.body.classList.add('mopen');document.body.classList.add('popen');
+    pmodal.querySelector('.pdlg').scrollTop=0;
+    pmodal.querySelector('.mclose').focus();
+  }
+  function closePlace(){
+    if(!pmodal||pmodal.hidden)return;
+    pmodal.hidden=true;pmodal.setAttribute('aria-hidden','true');document.body.classList.remove('popen');
+    pmCurrent=null;
+    if(modal.hidden&&(!mapLb||mapLb.hidden))document.body.classList.remove('mopen');
+    if(pmLast&&pmLast.focus)pmLast.focus();
+  }
+  function setFromPlace(p){
+    fromPlace=p||null;
+    modal.classList.toggle('from-place',!!fromPlace);
+    if(backBtn)backBtn.hidden=!fromPlace;
+  }
+  function backToPlace(){
+    if(!fromPlace)return;
+    var p=fromPlace;
+    closeM();
+    openPlace(p,true);
+  }
+  if(backBtn)backBtn.addEventListener('click',backToPlace);
 
   /* ===== 월드맵 전체화면 확대 뷰어 ===== */
   var mapLb=document.getElementById('map-lb'), mapLbImg=document.getElementById('map-lb-img');
@@ -174,6 +255,8 @@
     if(modal.hidden)document.body.classList.remove('mopen');
   }
   if(zoomBtn)zoomBtn.addEventListener('click',openLb);
+  var zoomBtnM=document.getElementById('map-zoom-btn-m');
+  if(zoomBtnM)zoomBtnM.addEventListener('click',openLb);
 
   /* ===== 등장 효과 ===== */
   var io=null;
@@ -189,6 +272,14 @@
       io.observe(e);
     });
   }
+
+  /* v1248 중심 장면 은은한 등장 */
+  (function(){
+    var els=document.querySelectorAll('.wt-banner, #factions .sh, #factions .fgrid, #map .sh, #map .mapframe');
+    if(!('IntersectionObserver' in window))return;
+    var so=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('rv-in');so.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){e.classList.add('rv-soft');so.observe(e)});
+  })();
 
   /* ===== 인물·몬스터 모달 (1.png 단일 표시 + 이전/다음 + 스와이프 + 링크 복사) ===== */
   var modal=document.getElementById('modal'), last=null, curList=[], curIdx=-1, curName='';
@@ -211,7 +302,8 @@
     if(posEl&&curList.length)posEl.textContent=(curIdx+1)+' / '+curList.length;
     modal.querySelector('.mtxt').scrollTop=0;
   }
-  function openM(card){
+  function openM(card,srcPlace){
+    setFromPlace(srcPlace||null);
     last=document.activeElement;
     curList=getNavList(card);
     curIdx=curList.indexOf(card);
@@ -274,7 +366,14 @@
     var mnavBtn=ev.target.closest('[data-mnav]');
     if(mnavBtn){stepM(parseInt(mnavBtn.getAttribute('data-mnav'),10));return}
     if(ev.target.closest('[data-lb-close]')){closeLb();return}
-    if(ev.target.closest('[data-close]')){closeM();return}
+    var pmc=ev.target.closest('[data-pm-char]');
+    if(pmc&&pmodal&&!pmodal.hidden){
+      var pc=charMap[pmc.getAttribute('data-pm-char')], src=pmCurrent;
+      if(pc){pmodal.hidden=true;pmodal.setAttribute('aria-hidden','true');document.body.classList.remove('popen');openM(pc,src);}
+      return;
+    }
+    if(ev.target.closest('[data-pclose]')){closePlace();return}
+    if(ev.target.closest('[data-close]')){if(fromPlace&&ev.target.closest('.mback')){backToPlace();}else{closeM();setFromPlace(null);}return}
     var cl=ev.target.closest('[data-char]');
     if(cl&&!modal.contains(ev.target)){
       var target=charMap[cl.getAttribute('data-char')];
@@ -285,8 +384,8 @@
     if(c&&!modal.contains(ev.target)){openM(c);return}
   });
   document.addEventListener('keydown',function(ev){
-    if(ev.key==='Escape'){if(mapLb&&!mapLb.hidden)closeLb();else closeM();return}
-    if(!modal.hidden){
+    if(ev.key==='Escape'){if(mapLb&&!mapLb.hidden)closeLb();else if(pmodal&&!pmodal.hidden)closePlace();else if(fromPlace){backToPlace();}else closeM();return}
+    if(!modal.hidden&&!fromPlace){
       if(ev.key==='ArrowLeft'){ev.preventDefault();stepM(-1);return}
       if(ev.key==='ArrowRight'){ev.preventDefault();stepM(1);return}
     }

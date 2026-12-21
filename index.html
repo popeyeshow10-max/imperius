@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=1247">
+<link rel="stylesheet" href="assets/style.css?v=1248">
 </head>
 <body>
 <div class="scroll-prog" id="scroll-prog" aria-hidden="true"></div>
@@ -32,18 +32,16 @@
   <div class="hero-in">
     <p class="eyebrow">DARK FANTASY</p>
     <h1><span class="en">IMPERIUS</span></h1>
-    <p class="hook">
-      <span>리베르티드 집권 573년차. 성당에는 그의 영웅상이 서 있고, 모험가들은 던전에서 얻을 영광을 이야기한다.</span>
-      <span>인간은 각자의 계급과 직업 안에서 살아가고, AI는 허락된 정보만 배운다.</span>
-      <span>누군가에게는 안전한 일상, 누군가에게는 벗어날 길 없는 감옥. 이 세계의 지배자는 그 모든 것을 보호라고 부른다.</span>
-    </p>
+
     <div class="hero-cta">
       <a class="btn-primary" href="https://crack.wrtn.ai/stories/69bd2f783b4c7134d604b13a/detail" target="_blank" rel="noopener noreferrer">크랙에서 플레이 →</a>
       <a class="btn-ghost" href="webtoon.html">프롤로그 웹툰 보기</a>
     </div>
   </div>
+  <a class="hero-scroll" href="#wt" aria-label="프롤로그 웹툰으로">⌄</a>
 </header>
-<section class="sec wt-sec">
+
+<section class="sec wt-sec" id="wt">
   <a class="wt-banner" href="webtoon.html">
     <div class="wt-bg" style="background-image:url(webtoon/wt_01.webp)"></div>
     <div class="wt-thumb"><img src="webtoon/wt_01.webp" alt="IMPERIUS 프롤로그 웹툰" loading="lazy"></div>
@@ -52,9 +50,17 @@
       <strong>프롤로그 웹툰</strong>
       <p>자유의 여신 에넬리아의 창세부터 리베르티드의 통제, 전쟁군주의 결단까지 풀컬러 웹툰으로 한눈에 본다.</p>
     </div>
+    <div class="wt-strip" aria-hidden="true"><img src="webtoon/wt_02.webp" alt="" loading="lazy"><img src="webtoon/wt_03.webp" alt="" loading="lazy"><img src="webtoon/wt_04.webp" alt="" loading="lazy"></div>
     <span class="wt-go">웹툰 보기 →</span>
   </a>
 </section>
+<div class="hero-lore">
+    <p class="hook">
+      <span>리베르티드 집권 573년차. 성당에는 그의 영웅상이 서 있고, 모험가들은 던전에서 얻을 영광을 이야기한다.</span>
+      <span>인간은 각자의 계급과 직업 안에서 살아가고, AI는 허락된 정보만 배운다.</span>
+      <span>누군가에게는 안전한 일상, 누군가에게는 벗어날 길 없는 감옥. 이 세계의 지배자는 그 모든 것을 보호라고 부른다.</span>
+    </p>
+</div>
 <section class="sec tiles"><a class="tile" href="#factions"><span class="tn">I</span><strong>세력</strong><small>이 세계를 움직이는 여섯 개의 이름</small></a><a class="tile" href="#world"><span class="tn">II</span><strong>세계관</strong><small>신정력 573년, 보호라는 이름의 세계</small></a><a class="tile" href="#map"><span class="tn">III–V</span><strong>월드맵</strong><small>지도와 이야기의 거점, 던전</small></a><a class="tile" href="#people"><span class="tn">VI</span><strong>등장인물</strong><small>64명을 소속별로</small></a><a class="tile" href="#monsters"><span class="tn">VII</span><strong>몬스터</strong><small>수호자·네임드·던전 보스 14종</small></a></section>
 </div>
 
@@ -208,7 +214,8 @@
     <div class="map-legend">
       <span><i class="lg-dot lg-gold"></i>수도 · 제국 · 관할구역</span>
       <span><i class="lg-dot lg-dung"></i>던전 · 레이드</span>
-      <span class="lg-hint">핀을 누르면 담당 인물·보스 창이 바로 열린다.</span>
+      <button type="button" class="map-zoom-btn map-zoom-legend" id="map-zoom-btn-m">지도 크게 보기 ⤢</button>
+      <span class="lg-hint">핀을 누르면 그 장소가 크게 열리고, 관련 인물로 바로 넘어갈 수 있다.</span>
     </div>
   </div>
   <div class="mapinfo">
@@ -299,6 +306,7 @@
     <div class="mimg"><img id="m-img" alt=""></div>
     <div class="mtxt">
       <div class="mtop">
+        <button type="button" class="m-back-place" id="m-back-place" hidden>← 장소로 돌아가기</button>
         <span class="mlab" id="m-lab"></span>
         <div class="mtools">
           <span class="mpos" id="m-pos"></span>
@@ -311,6 +319,22 @@
       <div class="mmob-nav">
         <button type="button" class="mmob-btn" data-mnav="-1">‹ 이전</button>
         <button type="button" class="mmob-btn" data-mnav="1">다음 ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pmodal" id="pmodal" hidden aria-hidden="true">
+  <div class="mback" data-pclose></div>
+  <div class="pdlg" role="dialog" aria-modal="true" aria-labelledby="pm-name">
+    <button class="mclose" type="button" data-pclose aria-label="닫기">×</button>
+    <div class="pm-img"><img id="pm-img" alt=""></div>
+    <div class="pm-info">
+      <h3 class="pm-sr" id="pm-name"></h3>
+      <div class="pm-desc" id="pm-desc"></div>
+      <div class="pm-rel" id="pm-rel" hidden>
+        <span class="pm-rel-lab">관련 인물</span>
+        <div class="pm-chips" id="pm-chips"></div>
       </div>
     </div>
   </div>
@@ -330,6 +354,6 @@
   <button type="button" class="fab fab-bgm" id="fab-bgm" aria-pressed="false" aria-label="배경음악 켜기 또는 끄기"><span class="bgm-ic" aria-hidden="true">♪</span><span class="bgm-txt">BGM OFF</span></button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="assets/app.js?v=1247"></script>
+<script src="assets/app.js?v=1248"></script>
 </body>
 </html>
