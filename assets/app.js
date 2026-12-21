@@ -564,13 +564,26 @@
   var impGateOpen=false;
   function impGateEntered(){ try{ return sessionStorage.getItem('imperius-entered')==='1'; }catch(_){ return false; } }
   function impGateDismiss(animate){
-    document.documentElement.classList.remove('imp-gate-lock');
-    document.documentElement.classList.add('imp-entered');
-    if(!impGate)return;
-    if(!animate){ impGate.style.display='none'; return; }
+    var root=document.documentElement;
+    if(!impGate){
+      root.classList.remove('imp-gate-lock'); root.classList.add('imp-entered'); return;
+    }
+    if(!animate){
+      impGate.style.display='none';
+      root.classList.remove('imp-gate-lock'); root.classList.add('imp-entered','imp-gate-done'); return;
+    }
+    /* v1252: 연출이 끝날 때(약 2.2초)까지 imp-entered(=display:none)를 붙이지 않음.
+       v1251 버그: 클릭 즉시 imp-entered가 붙어 게이트가 0초 만에 사라졌음 */
+    void impGate.offsetWidth; /* 강제 리플로우: 시작 상태를 먼저 확정 */
     impGate.classList.add('opening');
     impGate.setAttribute('aria-hidden','true');
-    setTimeout(function(){ if(impGate) impGate.style.display='none'; }, 820);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.add('imp-gate-revealing'); }); });
+    setTimeout(function(){
+      impGate.style.display='none';
+      root.classList.remove('imp-gate-lock');
+      root.classList.add('imp-entered');
+      setTimeout(function(){ root.classList.add('imp-gate-done'); root.classList.remove('imp-gate-revealing'); }, 60);
+    }, 2200);
   }
   function impGateEnter(){
     if(impGateOpen)return;

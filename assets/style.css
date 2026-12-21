@@ -513,62 +513,95 @@ body.crimson .secret-note{animation:sn-in .5s ease both}
 /* 장소 모달이 떠 있을 때 하단 플로팅 버튼이 관련 인물 칩을 가리지 않게 */
 body.popen .fabs{display:none}
 
-/* ===== v1251 IMPERIUS 입장 게이트: 흑요석 고딕 양여닫이 성문 + 중앙 황실 봉인 ===== */
+/* ===== v1251/v1252 IMPERIUS 입장 게이트: 고딕 대성당 양여닫이 성문 + 중앙 황실 봉인 ===== */
 html.imp-gate-lock,html.imp-gate-lock body{overflow:hidden!important;height:100%}
 html.imp-entered .imp-gate{display:none!important}
 .imp-gate{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;background:transparent}
-.gate-door{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;
-  background:
-    radial-gradient(ellipse 90% 60% at 100% 50%,rgba(150,110,50,.13),rgba(150,110,50,0) 70%),
-    linear-gradient(160deg,#120f14 0%,#0b090d 48%,#08070b 100%);
-  box-shadow:inset 0 0 140px rgba(0,0,0,.75);
-  transition:transform .78s cubic-bezier(.76,0,.24,1);
-  will-change:transform}
-.gate-door::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 7px),
-    repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px 120px)}
+.gate-door{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;background:#08070b;
+  transition:transform 1.6s cubic-bezier(.62,.02,.28,1) .45s;will-change:transform}
 .gate-door-l{left:0}
 .gate-door-r{right:0}
-.gate-door-r{background:
-    radial-gradient(ellipse 90% 60% at 0% 50%,rgba(150,110,50,.13),rgba(150,110,50,0) 70%),
-    linear-gradient(200deg,#120f14 0%,#0b090d 48%,#08070b 100%)}
-.gate-inlay{position:absolute;inset:0;width:100%;height:100%;display:block}
-.gate-door-l{border-right:1px solid rgba(201,164,92,.28)}
-.gate-door-r{border-left:1px solid rgba(201,164,92,.28)}
+.gate-door-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.gate-door-l .gate-door-img{object-position:right center}
+.gate-door-r .gate-door-img{object-position:left center}
+/* 성문 안쪽 모서리 림라이트: 문이 열리며 금빛이 돌 가장자리로 번짐 */
+.gate-door::after{content:"";position:absolute;top:0;bottom:0;width:clamp(40px,9vw,140px);pointer-events:none;opacity:0;z-index:2;
+  transition:opacity .9s ease .55s}
+.gate-door-l::after{right:0;background:linear-gradient(270deg,rgba(255,226,160,.42),rgba(226,184,104,.16) 30%,rgba(201,164,92,0) 100%);
+  box-shadow:inset -2px 0 0 rgba(255,236,190,.8),inset -10px 0 26px rgba(240,200,120,.32)}
+.gate-door-r::after{left:0;background:linear-gradient(90deg,rgba(255,226,160,.42),rgba(226,184,104,.16) 30%,rgba(201,164,92,0) 100%);
+  box-shadow:inset 2px 0 0 rgba(255,236,190,.8),inset 10px 0 26px rgba(240,200,120,.32)}
 .gate-seam{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;pointer-events:none;z-index:3;
-  background:linear-gradient(180deg,rgba(226,201,143,0) 0%,rgba(226,201,143,.55) 18%,rgba(255,236,190,.95) 50%,rgba(226,201,143,.55) 82%,rgba(226,201,143,0) 100%);
-  box-shadow:0 0 14px 2px rgba(226,190,120,.35),0 0 60px 10px rgba(176,141,77,.16);
-  transition:opacity .22s ease}
-.gate-seal{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);
+  background:linear-gradient(180deg,rgba(226,201,143,0) 0%,rgba(226,201,143,.5) 18%,rgba(255,236,190,.9) 50%,rgba(226,201,143,.5) 82%,rgba(226,201,143,0) 100%);
+  box-shadow:0 0 14px 2px rgba(226,190,120,.32),0 0 60px 10px rgba(176,141,77,.14);
+  transition:opacity .5s ease 1.45s}
+.gate-seal{position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%);
   appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:0;color:#e6cd95;
-  transition:opacity .22s ease,transform .22s ease}
+  display:flex;flex-direction:column;align-items:center;gap:0;color:#e6cd95}
 .gate-seal-disc{position:relative;display:block;width:clamp(168px,22vw,236px);aspect-ratio:1;border-radius:50%;
   box-shadow:0 14px 40px rgba(0,0,0,.8),0 0 0 6px rgba(8,7,11,.85),0 0 0 7px rgba(176,141,77,.35);
   animation:gateSealBreath 3.6s ease-in-out infinite;transition:filter .3s}
-.gate-seal-svg{display:block;width:100%;height:100%}
+.gate-seal-svg{display:block;width:100%;height:100%;overflow:visible}
+.gs-outer,.gs-inner{transform-box:view-box;transform-origin:100px 100px}
 .gate-seal-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   font:600 clamp(15px,1.6vw,18px)/1 "Noto Serif KR",serif;letter-spacing:.34em;padding-left:.34em;white-space:nowrap;
-  color:#ecd6a0;text-shadow:0 1px 2px #000,0 0 12px rgba(201,164,92,.55)}
+  color:#ecd6a0;text-shadow:0 1px 2px #000,0 0 12px rgba(201,164,92,.55);transition:text-shadow .4s}
 @keyframes gateSealBreath{
   0%,100%{box-shadow:0 14px 40px rgba(0,0,0,.8),0 0 0 6px rgba(8,7,11,.85),0 0 0 7px rgba(176,141,77,.32),0 0 18px 2px rgba(201,164,92,.16)}
   50%{box-shadow:0 14px 40px rgba(0,0,0,.8),0 0 0 6px rgba(8,7,11,.85),0 0 0 7px rgba(226,201,143,.62),0 0 42px 8px rgba(214,176,104,.36)}
 }
 .gate-seal:hover .gate-seal-disc,.gate-seal:focus-visible .gate-seal-disc{filter:brightness(1.18)}
 .gate-seal:focus-visible{outline:none}
-/* 열림: 봉인이 번쩍이며 사라지고, 좌우 성문이 바깥으로 갈라짐 */
+/* 충격파 링 + 금빛 가루 */
+.gate-fx{position:absolute;left:50%;top:50%;width:0;height:0;z-index:5;pointer-events:none}
+.gate-wave{position:absolute;left:0;top:0;width:clamp(168px,22vw,236px);aspect-ratio:1;border-radius:50%;
+  border:1.5px solid rgba(255,232,176,.95);box-shadow:0 0 18px rgba(240,205,130,.55),inset 0 0 14px rgba(240,205,130,.35);
+  transform:translate(-50%,-50%) scale(.95);opacity:0}
+.gate-wave-2{border-width:1px;border-color:rgba(226,190,120,.8)}
+.gate-sparks{position:absolute;left:0;top:0}
+.gate-sparks i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;
+  background:radial-gradient(circle,#fff3cf 0%,#f0cd82 45%,rgba(201,164,92,0) 75%);box-shadow:0 0 8px rgba(255,220,150,.8);opacity:0}
+
+/* ===== v1252 봉인 해제 연출 (총 약 2.15초) — 동작 줄이기(prefers-reduced-motion) 설정에서도 그대로 재생 ===== */
 .imp-gate.opening{pointer-events:none;cursor:default}
-.imp-gate.opening .gate-seal{opacity:0;transform:translate(-50%,-50%) scale(1.12)}
-.imp-gate.opening .gate-seal-disc{animation:none;filter:brightness(1.9)}
+.imp-gate.opening .gate-door-l .gate-door-img{animation:gateTremorL .24s ease-out both}
+.imp-gate.opening .gate-door-r .gate-door-img{animation:gateTremorR .24s ease-out both}
+@keyframes gateTremorL{0%{transform:translate(0,0)}20%{transform:translate(-1.5px,1px)}40%{transform:translate(1.2px,-1.2px)}60%{transform:translate(-1px,-.8px)}80%{transform:translate(.7px,.6px)}100%{transform:translate(0,0)}}
+@keyframes gateTremorR{0%{transform:translate(0,0)}20%{transform:translate(1.5px,-1px)}40%{transform:translate(-1.2px,1.2px)}60%{transform:translate(1px,.8px)}80%{transform:translate(-.7px,-.6px)}100%{transform:translate(0,0)}}
+.imp-gate.opening .gate-seal-disc{animation:none}
+.imp-gate.opening .gs-outer{animation:gateSealOuter .7s cubic-bezier(.3,.6,.3,1) both}
+.imp-gate.opening .gs-inner{animation:gateSealInner .7s cubic-bezier(.3,.6,.3,1) both}
+@keyframes gateSealOuter{from{transform:rotate(0)}to{transform:rotate(-32deg)}}
+@keyframes gateSealInner{from{transform:rotate(0)}to{transform:rotate(48deg)}}
+.imp-gate.opening .gate-seal-svg{animation:gateSealGlow .6s ease-out both}
+@keyframes gateSealGlow{0%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,220,150,0))}100%{filter:brightness(1.55) drop-shadow(0 0 14px rgba(255,222,150,.85))}}
+.imp-gate.opening .gate-seal-label{text-shadow:0 1px 2px #000,0 0 18px rgba(255,226,160,.95)}
+.imp-gate.opening .gate-wave{animation:gateWave .95s cubic-bezier(.15,.7,.3,1) .04s both}
+.imp-gate.opening .gate-wave-2{animation:gateWave2 1.05s cubic-bezier(.15,.7,.3,1) .22s both}
+@keyframes gateWave{0%{opacity:0;transform:translate(-50%,-50%) scale(.95)}12%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
+@keyframes gateWave2{0%{opacity:0;transform:translate(-50%,-50%) scale(.95)}14%{opacity:.7}100%{opacity:0;transform:translate(-50%,-50%) scale(3.1)}}
+.imp-gate.opening .gate-sparks i{animation:gateSpark 1s cubic-bezier(.1,.7,.3,1) var(--d) both}
+@keyframes gateSpark{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+.imp-gate.opening .gate-seam{animation:gateSeamFlare .6s ease-out both}
+@keyframes gateSeamFlare{0%{width:2px;margin-left:-1px;filter:brightness(1)}
+  100%{width:10px;margin-left:-5px;filter:brightness(1.6);
+    box-shadow:0 0 26px 6px rgba(255,226,160,.85),0 0 90px 26px rgba(226,184,104,.45),0 0 200px 60px rgba(201,164,92,.2)}}
+.imp-gate.opening .gate-seal{animation:gateSealDissolve .3s cubic-bezier(.4,0,.6,1) .55s both}
+@keyframes gateSealDissolve{0%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:brightness(1.5)}
+  45%{opacity:.85;filter:brightness(2.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18);filter:brightness(2.6)}}
+.imp-gate.opening .gate-door-l{transform:translateX(-104%)}
+.imp-gate.opening .gate-door-r{transform:translateX(104%)}
+.imp-gate.opening .gate-door::after{opacity:1}
 .imp-gate.opening .gate-seam{opacity:0}
-.imp-gate.opening .gate-door-l{transform:translateX(-102%)}
-.imp-gate.opening .gate-door-r{transform:translateX(102%)}
+
+/* 뒤 히어로: 어둠 속에서 살짝 다가오며 빛이 드러남 */
+html.imp-gate-lock .hero-bg,html.imp-gate-lock #hero-canvas,html.imp-gate-lock .hero-in{
+  transform:scale(1.06);filter:brightness(.42) saturate(.85);
+  transition:transform 1.35s cubic-bezier(.22,.7,.3,1) .65s,filter 1.35s ease .6s}
+html.imp-gate-revealing .hero-bg,html.imp-gate-revealing #hero-canvas,html.imp-gate-revealing .hero-in{transform:scale(1);filter:none}
+html.imp-gate-done .hero-bg,html.imp-gate-done #hero-canvas,html.imp-gate-done .hero-in{transition:none}
+
 @media (max-width:600px){
-  .gate-seal-disc{width:clamp(150px,46vw,190px)}
-  .gate-inlay{opacity:.9}
-}
-@media (prefers-reduced-motion:reduce){
-  .gate-seal-disc{animation:none}
-  .gate-door,.gate-seal{transition-duration:.3s}
+  .gate-seal-disc,.gate-wave{width:clamp(150px,46vw,190px)}
 }
