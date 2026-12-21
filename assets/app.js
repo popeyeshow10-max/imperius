@@ -316,6 +316,17 @@
     show('main');window.scrollTo(0,0);reveal();
   }
   window.addEventListener('hashchange',route);
+
+  /* ===== 스크롤 진행 바 & 플로팅 맨 위로 버튼 ===== */
+  var prog=document.getElementById('scroll-prog'), fabTop=document.getElementById('fab-top');
+  function onScroll(){
+    var sh=document.documentElement.scrollHeight-window.innerHeight;
+    var pct=sh>0?Math.min(100,Math.max(0,(window.scrollY/sh)*100)):0;
+    if(prog)prog.style.width=pct+'%';
+    if(fabTop)fabTop.hidden=window.scrollY<280;
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  if(fabTop)fabTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
   /* ===== 히어로 미세 금분/잿불 파티클 ===== */
   (function initParticles(){
     var cv=document.getElementById('hero-canvas');
@@ -357,66 +368,61 @@
     };
   })();
 
-  /* ===== Web Audio API 다크 판타지 앰비언트 BGM (기본 OFF) ===== */
+  /* ===== BGM: 실제 오케스트라 음원 <audio> (기본 OFF) ===== */
   var bgmBtn=document.getElementById('fab-bgm');
-  var audioCtx=null, masterGain=null, bgmNodes=[], bgmOn=false;
-  function startBgm(){
-    var AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)return;
-    if(!audioCtx){
-      audioCtx=new AC();
-      masterGain=audioCtx.createGain();
-      masterGain.gain.value=0.0001;
-      var filter=audioCtx.createBiquadFilter();
-      filter.type='lowpass';filter.frequency.value=440;filter.Q.value=0.9;
-      /* slow filter breath */
-      var lfo=audioCtx.createOscillator();
-      var lfoG=audioCtx.createGain();
-      lfo.frequency.value=0.09;lfoG.gain.value=150;
-      lfo.connect(lfoG);lfoG.connect(filter.frequency);lfo.start();
-      filter.connect(masterGain);masterGain.connect(audioCtx.destination);
-      /* D minor atmospheric pad: D2, A2, F3, A3, C4 */
-      var freqs=[73.42,110.0,174.61,220.0,261.63];
-      var gains=[0.26,0.22,0.16,0.12,0.08];
-      freqs.forEach(function(f,idx){
-        var o=audioCtx.createOscillator();
-        var g=audioCtx.createGain();
-        o.type=idx<2?'triangle':'sine';
-        o.frequency.value=f;
-        o.detune.value=(idx%2===0?-4:4);
-        g.gain.value=gains[idx];
-        o.connect(g);g.connect(filter);o.start();
-        bgmNodes.push(o);
-      });
-    }
-    if(audioCtx.state==='suspended')audioCtx.resume();
-    var now=audioCtx.currentTime;
-    masterGain.gain.cancelScheduledValues(now);
-    masterGain.gain.setValueAtTime(Math.max(0.0001,masterGain.gain.value),now);
-    masterGain.gain.exponentialRampToValueAtTime(0.065,now+1.1);
-    bgmOn=true;
-    updateBgmUi();
-  }
-  function stopBgm(){
-    if(audioCtx&&masterGain){
-      var now=audioCtx.currentTime;
-      masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setValueAtTime(Math.max(0.0001,masterGain.gain.value),now);
-      masterGain.gain.exponentialRampToValueAtTime(0.0001,now+0.5);
-    }
-    bgmOn=false;
-    updateBgmUi();
+  var bgmAudio=document.getElementById('bgm-audio');
+  var bgmOn=false, bgmFadeTimer=null;
+  var BGM_TARGET=0.40, BGM_START=0.02, BGM_FADE_MS=1200;
+  function bgmFade(from,to,ms,done){
+    if(bgmFadeTimer){clearInterval(bgmFadeTimer);bgmFadeTimer=null;}
+    if(!bgmAudio)return;
+    var t0=Date.now();
+    bgmAudio.volume=from;
+    bgmFadeTimer=setInterval(function(){
+      var k=Math.min(1,(Date.now()-t0)/ms);
+      var e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      try{bgmAudio.volume=Math.max(0,Math.min(1,from+(to-from)*e));}catch(_){}
+      if(k>=1){clearInterval(bgmFadeTimer);bgmFadeTimer=null;if(done)done();}
+    },40);
   }
   function updateBgmUi(){
     if(!bgmBtn)return;
     bgmBtn.classList.toggle('on',bgmOn);
+    bgmBtn.classList.toggle('playing',bgmOn);
     bgmBtn.setAttribute('aria-pressed',bgmOn?'true':'false');
     var t=bgmBtn.querySelector('.bgm-txt');
     if(t)t.textContent=bgmOn?'BGM ON':'BGM OFF';
   }
+  function startBgm(){
+    if(!bgmAudio)return;
+    bgmOn=true;
+    updateBgmUi();
+    try{bgmAudio.volume=BGM_START;}catch(_){}
+    var p=bgmAudio.play(); /* 클릭 제스처 안에서 바로 호출 */
+    bgmFade(BGM_START,BGM_TARGET,BGM_FADE_MS);
+    if(p&&typeof p.then==='function'){
+      p.then(function(){ if(bgmOn) showToast('BGM 재생 중'); })
+       .catch(function(){ bgmOn=false; updateBgmUi(); showToast('브라우저가 재생을 막았어. 다시 눌러줘'); });
+    }else{
+      showToast('BGM 재생 중');
+    }
+  }
+  function stopBgm(){
+    bgmOn=false;
+    updateBgmUi();
+    if(!bgmAudio)return;
+    var cur=bgmAudio.volume;
+    bgmFade(cur,0,500,function(){ if(!bgmOn){ bgmAudio.pause(); } });
+    showToast('BGM 정지');
+  }
   if(bgmBtn){
     bgmBtn.addEventListener('click',function(){
       if(bgmOn)stopBgm();else startBgm();
+    });
+  }
+  if(bgmAudio){
+    bgmAudio.addEventListener('error',function(){
+      if(bgmOn){bgmOn=false;updateBgmUi();showToast('BGM을 불러오지 못했어');}
     });
   }
 

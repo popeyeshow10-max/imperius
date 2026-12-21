@@ -324,8 +324,8 @@ body.crimson .wblock{margin-top:46px}
 .fab-top{width:40px;height:40px;font:700 14px/1 var(--sans)}
 .fab-top[hidden]{display:none}
 .fab-bgm{padding:8px 13px;font:600 12px/1 var(--sans);letter-spacing:.05em}
-.fab-bgm.on{border-color:var(--gold2);background:rgba(var(--gold-rgb),.25);box-shadow:0 0 16px rgba(var(--gold2-rgb),.32)}
-.fab-bgm.on .bgm-ic{animation:bgmBeat 1.4s ease-in-out infinite}
+.fab-bgm.on,.fab-bgm.playing{border-color:var(--gold2);background:rgba(var(--gold-rgb),.25);box-shadow:0 0 16px rgba(var(--gold2-rgb),.32)}
+.fab-bgm.on .bgm-ic,.fab-bgm.playing .bgm-ic{animation:bgmBeat 1.4s ease-in-out infinite}
 @keyframes bgmBeat{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.22)}}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:130;padding:9px 18px;background:rgba(16,14,21,.96);border:1px solid var(--gold2);color:#f3ead4;font:600 13px/1.2 var(--sans);box-shadow:0 8px 28px rgba(0,0,0,.7)}
 .toast[hidden]{display:none}
@@ -359,7 +359,7 @@ body.crimson .wblock{margin-top:46px}
   .fabs{right:12px;bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){
-  .wmap .pmk::after,.fab-bgm.on .bgm-ic{animation:none}
+  .wmap .pmk::after,.fab-bgm.on .bgm-ic,.fab-bgm.playing .bgm-ic{animation:none}
 }
 
 /* ===== 이면 기록(금지된 기록) 도시어 ===== */
