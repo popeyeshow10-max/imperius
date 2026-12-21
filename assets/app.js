@@ -316,40 +316,6 @@
     show('main');window.scrollTo(0,0);reveal();
   }
   window.addEventListener('hashchange',route);
-
-  /* ===== 분위기 전환 스위치 (공식 기록 ↔ 이면 기록) ===== */
-  var modeBtn=document.getElementById('mode-toggle');
-  function setCrimson(on){
-    document.body.classList.toggle('crimson',on);
-    if(modeBtn){
-      modeBtn.setAttribute('aria-pressed',on?'true':'false');
-      var lbl=modeBtn.querySelector('.mlabel');
-      if(lbl)lbl.textContent=on?'이면 기록':'공식 기록';
-    }
-  }
-  if(modeBtn){
-    modeBtn.addEventListener('click',function(){
-      var on=!document.body.classList.contains('crimson');
-      setCrimson(on);
-      if(typeof showToast==='function'){
-        showToast(on?'금지된 기록 열람 중 — 세력·세계관·거점의 이면 주석이 공개됐다':'신정국 공식 기록으로 복귀');
-        clearTimeout(toastTimer);
-        toastTimer=setTimeout(function(){toast.hidden=true},3200);
-      }
-    });
-  }
-
-  /* ===== 스크롤 진행 바 & 플로팅 맨 위로 버튼 ===== */
-  var prog=document.getElementById('scroll-prog'), fabTop=document.getElementById('fab-top');
-  function onScroll(){
-    var sh=document.documentElement.scrollHeight-window.innerHeight;
-    var pct=sh>0?Math.min(100,Math.max(0,(window.scrollY/sh)*100)):0;
-    if(prog)prog.style.width=pct+'%';
-    if(fabTop)fabTop.hidden=window.scrollY<280;
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  if(fabTop)fabTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
-
   /* ===== 히어로 미세 금분/잿불 파티클 ===== */
   (function initParticles(){
     var cv=document.getElementById('hero-canvas');
@@ -370,7 +336,7 @@
     function tick(){
       if(!running)return;
       ctx.clearRect(0,0,w,h);
-      var crim=document.body.classList.contains('crimson');
+      var crim=false;
       for(var i=0;i<pts.length;i++){
         var p=pts[i];
         p.y-=p.vy;p.x+=p.vx+Math.sin(p.ph)*0.12;p.ph+=0.018;
