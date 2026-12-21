@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMPERIUS · 프롤로그 웹툰</title>
+<meta name="description" content="IMPERIUS 풀컬러 프롤로그 웹툰 — 창세의 기록, 타락과 신의 몰락, 창조자와 휴머노이드">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: #08090c; color: #e8e2d5; }
+  body {
+    background: #08090c;
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .wt-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    background: rgba(10, 11, 15, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(205, 170, 102, 0.24);
+  }
+  .wt-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .wt-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(205, 170, 102, 0.42);
+    color: #ecd49d;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .18s ease, border-color .18s ease;
+  }
+  .wt-back:hover { background: rgba(205, 170, 102, 0.16); border-color: #ecd49d; }
+  .wt-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .wt-title .brand {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    letter-spacing: 0.14em;
+    color: #e4c17a;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .wt-title .ep {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 13px;
+    color: #b7b1a6;
+  }
+  .wt-crack {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c99d4d, #8d6424);
+    color: #0b0b0e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: filter .18s ease;
+  }
+  .wt-crack:hover { filter: brightness(1.12); }
+
+  .wt-reader {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #08090c;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+    font-size: 0;
+    line-height: 0;
+  }
+  .wt-reader img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .wt-footer {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 20px 72px;
+    text-align: center;
+    background: #060608;
+    border-top: 1px solid rgba(205, 170, 102, 0.18);
+  }
+  .wt-footer p {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    color: #b7b0a2;
+    margin-bottom: 24px;
+  }
+  .wt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .wt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform .15s ease, filter .15s ease, background .15s ease;
+  }
+  .wt-btn:hover { transform: translateY(-1px); }
+  .wt-btn-gold {
+    background: linear-gradient(135deg, #d8af60, #9a6e28);
+    color: #09090c;
+  }
+  .wt-btn-ghost {
+    border: 1px solid rgba(205, 170, 102, 0.45);
+    color: #ecd49d;
+    background: rgba(205, 170, 102, 0.06);
+  }
+  .wt-btn-ghost:hover { background: rgba(205, 170, 102, 0.15); }
+
+  @media (max-width: 640px) {
+    .wt-bar { padding: 10px 12px; }
+    .wt-title .ep { display: none; }
+    .wt-back, .wt-crack { padding: 6px 11px; font-size: 12px; }
+  }
+</style>
+</head>
+<body id="top">
+<header class="wt-bar">
+  <div class="wt-bar-left">
+    <a class="wt-back" href="index.html">← 메인으로</a>
+    <div class="wt-title">
+      <a class="brand" href="index.html">IMPERIUS</a>
+      <span class="ep">프롤로그 웹툰</span>
+    </div>
+  </div>
+  <a class="wt-crack" href="https://crack.wrtn.ai/" target="_blank" rel="noopener">크랙에서 플레이하기</a>
+</header>
+
+<main class="wt-reader" aria-label="IMPERIUS 프롤로그 풀컬러 웹툰">
+  <img src="webtoon/wt_01.webp" alt="IMPERIUS 프롤로그 1부 - 창세의 기록과 영웅 리베르티드" width="1000" height="5214" decoding="async" fetchpriority="high">
+  <img src="webtoon/wt_02.webp" alt="IMPERIUS 프롤로그 2부 - 타락의 시작" width="1000" height="5371" loading="lazy" decoding="async">
+  <img src="webtoon/wt_03.webp" alt="IMPERIUS 프롤로그 3부 - 신의 몰락과 리베르티드의 세계" width="1000" height="6981" loading="lazy" decoding="async">
+  <img src="webtoon/wt_04.webp" alt="IMPERIUS 프롤로그 4부 - 창조자의 등장과 첫 만남" width="1000" height="5447" loading="lazy" decoding="async">
+  <img src="webtoon/wt_05.webp" alt="IMPERIUS 프롤로그 5부 - 1년 뒤" width="1000" height="2931" loading="lazy" decoding="async">
+  <img src="webtoon/wt_06.webp" alt="IMPERIUS 프롤로그 6부 - 전쟁군주의 결단과 IMPERIUS" width="1000" height="3197" loading="lazy" decoding="async">
+</main>
+
+<footer class="wt-footer">
+  <p>IMPERIUS 프롤로그 웹툰을 끝까지 감상했습니다.</p>
+  <div class="wt-actions">
+    <a class="wt-btn wt-btn-gold" href="https://crack.wrtn.ai/" target="_blank" rel="noopener">크랙에서 플레이하기</a>
+    <a class="wt-btn wt-btn-ghost" href="index.html">← IMPERIUS 메인으로</a>
+    <a class="wt-btn wt-btn-ghost" href="#top">▲ 맨 위로</a>
+  </div>
+</footer>
+</body>
+</html>
