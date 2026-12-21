@@ -472,8 +472,8 @@
   var bgmAudio=document.getElementById('bgm-audio');
   var bgmOn=false, bgmFadeTimer=null, userMuted=false, bgmArmed=false;
   var BGM_TARGET=0.40, BGM_START=0.02, BGM_FADE_MS=1200;
-  var BGM_KEY='imperius-bgm'; /* index.html · webtoon.html 공통 ON/OFF 저장 */
-  var BGM_GESTURES=['pointerdown','touchstart','keydown','click'];
+  var BGM_KEY='imperius-bgm-v2'; /* index.html · webtoon.html 공통 ON/OFF 저장 */
+  var BGM_GESTURES=['click','touchend','pointerup','keydown'];
   function bgmPref(){ try{ return localStorage.getItem(BGM_KEY); }catch(_){ return null; } }
   function bgmSavePref(v){ try{ localStorage.setItem(BGM_KEY,v); }catch(_){} }
   userMuted = bgmPref()==='off';
@@ -503,10 +503,9 @@
     BGM_GESTURES.forEach(function(ev){document.removeEventListener(ev,onFirstGesture,true);});
   }
   function onFirstGesture(e){
-    if(userMuted||bgmOn){disarmBgmGesture();return;}
+    if(userMuted||(bgmOn&&bgmAudio&&!bgmAudio.paused)){disarmBgmGesture();return;}
     if(bgmBtn&&e.target&&bgmBtn.contains(e.target))return; /* 버튼은 자체 클릭 처리 */
-    disarmBgmGesture();
-    startBgm(false);
+    startBgm(true);
   }
   function armBgmGesture(){
     if(bgmArmed||userMuted)return;

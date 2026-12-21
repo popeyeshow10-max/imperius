@@ -206,8 +206,8 @@
   var bgmAudio=document.getElementById('bgm-audio');
   var bgmOn=false, bgmFadeTimer=null, userMuted=false, bgmArmed=false;
   var BGM_TARGET=0.40;
-  var BGM_KEY='imperius-bgm';
-  var BGM_GESTURES=['pointerdown','touchstart','keydown','click'];
+  var BGM_KEY='imperius-bgm-v2';
+  var BGM_GESTURES=['click','touchend','pointerup','keydown'];
   function bgmPref(){ try{ return localStorage.getItem(BGM_KEY); }catch(_){ return null; } }
   function bgmSavePref(v){ try{ localStorage.setItem(BGM_KEY,v); }catch(_){} }
   userMuted = bgmPref()==='off';
@@ -235,10 +235,9 @@
     BGM_GESTURES.forEach(function(ev){document.removeEventListener(ev,onFirstGesture,true);});
   }
   function onFirstGesture(e){
-    if(userMuted||bgmOn){disarmBgmGesture();return;}
+    if(userMuted||(bgmOn&&bgmAudio&&!bgmAudio.paused)){disarmBgmGesture();return;}
     if(bgmBtn&&e.target&&bgmBtn.contains(e.target))return;
-    disarmBgmGesture();
-    startBgm(false);
+    startBgm(true);
   }
   function armBgmGesture(){
     if(bgmArmed||userMuted)return;
