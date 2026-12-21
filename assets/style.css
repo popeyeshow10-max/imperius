@@ -519,7 +519,7 @@ html.imp-entered .imp-gate{display:none!important}
 .imp-gate{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;background:transparent}
 .gate-door{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;background:#08070b;
-  transition:transform 1.6s cubic-bezier(.62,.02,.28,1) .45s;will-change:transform}
+  transition:transform 1.6s cubic-bezier(.45,.05,.3,1) .45s;will-change:transform}
 .gate-door-l{left:0}
 .gate-door-r{right:0}
 .gate-door-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
@@ -604,4 +604,24 @@ html.imp-gate-done .hero-bg,html.imp-gate-done #hero-canvas,html.imp-gate-done .
 
 @media (max-width:600px){
   .gate-seal-disc,.gate-wave{width:clamp(150px,46vw,190px)}
+}
+
+
+/* v1253: 동작 줄이기(prefers-reduced-motion: reduce)·절전 모드에서도 봉인 해제 → 성문 열림 연출(약 2.1초)을 그대로 재생 */
+@media (prefers-reduced-motion: reduce){
+  .gate-door{transition:transform 1.6s cubic-bezier(.45,.05,.3,1) .45s!important}
+  .gate-door::after{transition:opacity .9s ease .55s!important}
+  .gate-seam{transition:opacity .5s ease 1.45s!important}
+  .imp-gate.opening .gate-door-l .gate-door-img{animation:gateTremorL .24s ease-out both!important}
+  .imp-gate.opening .gate-door-r .gate-door-img{animation:gateTremorR .24s ease-out both!important}
+  .imp-gate.opening .gs-outer{animation:gateSealOuter .7s cubic-bezier(.3,.6,.3,1) both!important}
+  .imp-gate.opening .gs-inner{animation:gateSealInner .7s cubic-bezier(.3,.6,.3,1) both!important}
+  .imp-gate.opening .gate-seal-svg{animation:gateSealGlow .6s ease-out both!important}
+  .imp-gate.opening .gate-wave{animation:gateWave .95s cubic-bezier(.15,.7,.3,1) .04s both!important}
+  .imp-gate.opening .gate-wave-2{animation:gateWave2 1.05s cubic-bezier(.15,.7,.3,1) .22s both!important}
+  .imp-gate.opening .gate-sparks i{animation:gateSpark 1s cubic-bezier(.1,.7,.3,1) var(--d) both!important}
+  .imp-gate.opening .gate-seam{animation:gateSeamFlare .6s ease-out both!important}
+  .imp-gate.opening .gate-seal{animation:gateSealDissolve .3s cubic-bezier(.4,0,.6,1) .55s both!important}
+  html.imp-gate-lock .hero-bg,html.imp-gate-lock #hero-canvas,html.imp-gate-lock .hero-in{
+    transition:transform 1.35s cubic-bezier(.22,.7,.3,1) .65s,filter 1.35s ease .6s!important}
 }
