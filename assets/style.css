@@ -259,10 +259,12 @@ body.crimson .wblock{margin-top:46px}
 .mapframe{position:relative}
 .map-zoom-btn{position:absolute;top:16px;right:16px;z-index:8;padding:6px 12px;border:1px solid var(--gold);background:rgba(9,8,12,.84);color:var(--gold2);font:600 12.5px/1 var(--sans);letter-spacing:.04em;cursor:pointer;transition:.2s}
 .map-zoom-btn:hover{background:var(--gold);color:#120d08}
-.wmap .pmk{position:absolute;transform:translate(-50%,-50%);width:clamp(11px,1.35cqw,16px);height:clamp(11px,1.35cqw,16px);padding:0;border-radius:50%;background:radial-gradient(circle,#fff3c4 0%,#e5b94c 55%,#9a7020 100%);border:1.5px solid #160f06;outline:none;cursor:pointer;z-index:4;box-shadow:0 0 0 2px rgba(226,201,143,.45),0 0 12px rgba(226,201,143,.65);transition:transform .18s ease, box-shadow .18s ease}
-.wmap .pmk::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(226,201,143,.7);animation:pinPulse 2.4s ease-out infinite;pointer-events:none}
+.wmap .pmk{position:absolute;transform:translate(-50%,-50%);width:clamp(4px,.85cqw,10px);height:clamp(4px,.85cqw,10px);padding:0;border-radius:50%;background:#f2c14e;border:1px solid #1a1006;outline:1px solid rgba(242,193,78,.55);cursor:pointer;z-index:4;box-shadow:none;transition:transform .18s ease, box-shadow .18s ease}
+/* v1255: 핀을 처음 월드맵(5700ef6) 크기로 복원 — 맥동 고리 제거, 터치 영역은 투명 ::before로 유지 */
+.wmap .pmk::before{content:"";position:absolute;left:50%;top:50%;width:max(26px,260%);height:max(26px,260%);transform:translate(-50%,-50%);border-radius:50%;background:transparent}
+.wmap .pmk::after{content:none}
 .wmap .pmk:hover,.wmap .pmk:focus-visible{transform:translate(-50%,-50%) scale(1.38);z-index:6;box-shadow:0 0 0 3px rgba(255,240,190,.85),0 0 18px rgba(226,201,143,.95)}
-.wmap .pmk.pmk-dung{background:radial-gradient(circle,#ffd0d6 0%,#c94456 58%,#6e1925 100%);box-shadow:0 0 0 2px rgba(201,68,86,.45),0 0 12px rgba(201,68,86,.65)}
+.wmap .pmk.pmk-dung{background:#d8434f;outline:1px solid rgba(216,67,79,.6);box-shadow:none}
 .wmap .pmk.pmk-dung::after{border-color:rgba(232,124,138,.7)}
 @keyframes pinPulse{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.85);opacity:0}}
 .map-tip{position:absolute;z-index:10;pointer-events:none;min-width:168px;max-width:240px;padding:9px 12px;background:rgba(12,10,16,.95);border:1px solid var(--gold2);box-shadow:0 10px 28px rgba(0,0,0,.78);transform:translate(-50%,-115%)}
