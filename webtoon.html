@@ -149,6 +149,18 @@
     .wt-title .ep { display: none; }
     .wt-back, .wt-crack { padding: 6px 11px; font-size: 12px; }
   }
+
+  /* ===== BGM 버튼 (메인 배너와 같은 다크 골드 스타일) ===== */
+  .fabs { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .fab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(176, 141, 77, .75); background: rgba(12, 10, 16, .9); color: #e2c98f; cursor: pointer; backdrop-filter: blur(6px); box-shadow: 0 6px 22px rgba(0, 0, 0, .55); transition: .22s; }
+  .fab:hover { border-color: #e2c98f; background: rgba(176, 141, 77, .24); }
+  .fab-bgm { padding: 8px 13px; font: 600 12px/1 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .05em; }
+  .fab-bgm.on, .fab-bgm.playing { border-color: #e2c98f; background: rgba(176, 141, 77, .25); box-shadow: 0 0 16px rgba(226, 201, 143, .32); }
+  .fab-bgm.on .bgm-ic, .fab-bgm.playing .bgm-ic { animation: bgmBeat 1.4s ease-in-out infinite; }
+  @keyframes bgmBeat { 0%, 100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.22); } }
+  .wt-footer .bgm-credit { font-family: 'Noto Sans KR', sans-serif; font-size: 11px; opacity: .45; margin: 22px 0 0; }
+  @media (max-width: 640px) { .fabs { right: 12px; bottom: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .fab-bgm.on .bgm-ic, .fab-bgm.playing .bgm-ic { animation: none; } }
 </style>
 </head>
 <body id="top">
@@ -180,6 +192,97 @@
     <a class="wt-btn wt-btn-ghost" href="index.html">← IMPERIUS 메인으로</a>
     <a class="wt-btn wt-btn-ghost" href="#top">▲ 맨 위로</a>
   </div>
+  <p class="bgm-credit">BGM: PeriTune 「Hesitation」</p>
 </footer>
+
+<audio id="bgm-audio" src="assets/bgm.mp3?v=1249" loop preload="auto" autoplay></audio>
+<div class="fabs" aria-label="빠른 도구">
+  <button type="button" class="fab fab-bgm" id="fab-bgm" aria-pressed="false" aria-label="배경음악 켜기 또는 끄기"><span class="bgm-ic" aria-hidden="true">♪</span><span class="bgm-txt">BGM OFF</span></button>
+</div>
+<script>
+(function(){
+  /* ===== BGM: PeriTune 「Hesitation」 (들어오면 즉시 자동 ON, 페이드인 없음 · 메인과 ON/OFF 공유) ===== */
+  var bgmBtn=document.getElementById('fab-bgm');
+  var bgmAudio=document.getElementById('bgm-audio');
+  var bgmOn=false, bgmFadeTimer=null, userMuted=false, bgmArmed=false;
+  var BGM_TARGET=0.40;
+  var BGM_KEY='imperius-bgm';
+  var BGM_GESTURES=['pointerdown','touchstart','keydown','click'];
+  function bgmPref(){ try{ return localStorage.getItem(BGM_KEY); }catch(_){ return null; } }
+  function bgmSavePref(v){ try{ localStorage.setItem(BGM_KEY,v); }catch(_){} }
+  userMuted = bgmPref()==='off';
+  function bgmFadeOut(from,ms,done){
+    if(bgmFadeTimer){clearInterval(bgmFadeTimer);bgmFadeTimer=null;}
+    if(!bgmAudio)return;
+    var t0=Date.now();
+    bgmFadeTimer=setInterval(function(){
+      var k=Math.min(1,(Date.now()-t0)/ms);
+      try{bgmAudio.volume=Math.max(0,Math.min(1,from*(1-k)));}catch(_){}
+      if(k>=1){clearInterval(bgmFadeTimer);bgmFadeTimer=null;if(done)done();}
+    },40);
+  }
+  function updateBgmUi(){
+    if(!bgmBtn)return;
+    bgmBtn.classList.toggle('on',bgmOn);
+    bgmBtn.classList.toggle('playing',bgmOn);
+    bgmBtn.setAttribute('aria-pressed',bgmOn?'true':'false');
+    var t=bgmBtn.querySelector('.bgm-txt');
+    if(t)t.textContent=bgmOn?'BGM ON':'BGM OFF';
+  }
+  function disarmBgmGesture(){
+    if(!bgmArmed)return;
+    bgmArmed=false;
+    BGM_GESTURES.forEach(function(ev){document.removeEventListener(ev,onFirstGesture,true);});
+  }
+  function onFirstGesture(e){
+    if(userMuted||bgmOn){disarmBgmGesture();return;}
+    if(bgmBtn&&e.target&&bgmBtn.contains(e.target))return;
+    disarmBgmGesture();
+    startBgm(false);
+  }
+  function armBgmGesture(){
+    if(bgmArmed||userMuted)return;
+    bgmArmed=true;
+    BGM_GESTURES.forEach(function(ev){document.addEventListener(ev,onFirstGesture,true);});
+  }
+  function startBgm(auto){
+    if(!bgmAudio)return;
+    if(bgmFadeTimer){clearInterval(bgmFadeTimer);bgmFadeTimer=null;}
+    bgmOn=true;
+    updateBgmUi();
+    try{bgmAudio.volume=BGM_TARGET;}catch(_){}
+    var p;
+    try{ p=bgmAudio.play(); }catch(_){ p=null; }
+    if(p&&typeof p.then==='function'){
+      p.then(function(){ disarmBgmGesture(); })
+       .catch(function(){
+         bgmOn=false;
+         updateBgmUi();
+         if(auto){ armBgmGesture(); }
+       });
+    }
+  }
+  function stopBgm(){
+    bgmOn=false;
+    userMuted=true;
+    bgmSavePref('off');
+    disarmBgmGesture();
+    updateBgmUi();
+    if(!bgmAudio)return;
+    var cur=bgmAudio.volume;
+    bgmFadeOut(cur,500,function(){ if(!bgmOn){ bgmAudio.pause(); } });
+  }
+  if(bgmBtn){
+    bgmBtn.addEventListener('click',function(){
+      if(bgmOn&&!bgmAudio.paused){ stopBgm(); }
+      else { userMuted=false; bgmSavePref('on'); disarmBgmGesture(); startBgm(false); }
+    });
+  }
+  if(bgmAudio){
+    if(userMuted){ try{bgmAudio.volume=BGM_TARGET;bgmAudio.autoplay=false;bgmAudio.pause();}catch(_){} updateBgmUi(); }
+    else { startBgm(true); }
+  }
+})();
+</script>
 </body>
 </html>

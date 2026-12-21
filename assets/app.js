@@ -467,12 +467,16 @@
     };
   })();
 
-  /* ===== BGM: PeriTune 「Foreboding」 (처음 들어오면 자동 ON) ===== */
+  /* ===== BGM: PeriTune 「Hesitation」 (들어오면 즉시 자동 ON, 페이드인 없음) ===== */
   var bgmBtn=document.getElementById('fab-bgm');
   var bgmAudio=document.getElementById('bgm-audio');
   var bgmOn=false, bgmFadeTimer=null, userMuted=false, bgmArmed=false;
   var BGM_TARGET=0.40, BGM_START=0.02, BGM_FADE_MS=1200;
+  var BGM_KEY='imperius-bgm'; /* index.html · webtoon.html 공통 ON/OFF 저장 */
   var BGM_GESTURES=['pointerdown','touchstart','keydown','click'];
+  function bgmPref(){ try{ return localStorage.getItem(BGM_KEY); }catch(_){ return null; } }
+  function bgmSavePref(v){ try{ localStorage.setItem(BGM_KEY,v); }catch(_){} }
+  userMuted = bgmPref()==='off';
   function bgmFade(from,to,ms,done){
     if(bgmFadeTimer){clearInterval(bgmFadeTimer);bgmFadeTimer=null;}
     if(!bgmAudio)return;
@@ -509,12 +513,13 @@
     bgmArmed=true;
     BGM_GESTURES.forEach(function(ev){document.addEventListener(ev,onFirstGesture,true);});
   }
-  /* auto=true: 페이지 로드 시 자동 시도 (막히면 첫 조작 때 시작) */
+  /* auto=true: 페이지 로드 시 즉시 자동 시도 (막히면 첫 조작 순간 바로 시작) */
   function startBgm(auto){
     if(!bgmAudio)return;
+    if(bgmFadeTimer){clearInterval(bgmFadeTimer);bgmFadeTimer=null;}
     bgmOn=true;
     updateBgmUi();
-    bgmFade(BGM_START,BGM_TARGET,BGM_FADE_MS);
+    try{bgmAudio.volume=BGM_TARGET;}catch(_){}
     var p;
     try{ p=bgmAudio.play(); }catch(_){ p=null; }
     if(p&&typeof p.then==='function'){
@@ -532,6 +537,7 @@
   function stopBgm(){
     bgmOn=false;
     userMuted=true;
+    bgmSavePref('off');
     disarmBgmGesture();
     updateBgmUi();
     if(!bgmAudio)return;
@@ -542,14 +548,15 @@
   if(bgmBtn){
     bgmBtn.addEventListener('click',function(){
       if(bgmOn&&!bgmAudio.paused){ stopBgm(); }
-      else { userMuted=false; disarmBgmGesture(); startBgm(false); }
+      else { userMuted=false; bgmSavePref('on'); disarmBgmGesture(); startBgm(false); }
     });
   }
   if(bgmAudio){
     bgmAudio.addEventListener('error',function(){
       if(bgmOn){bgmOn=false;updateBgmUi();showToast('BGM을 불러오지 못했어');}
     });
-    startBgm(true);
+    if(userMuted){ try{bgmAudio.volume=BGM_TARGET;bgmAudio.autoplay=false;bgmAudio.pause();}catch(_){} updateBgmUi(); }
+    else { startBgm(true); }
   }
 
   route();

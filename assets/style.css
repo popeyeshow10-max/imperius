@@ -151,7 +151,8 @@ footer p{margin:4px 0}.fine{font-size:12.5px}
 .mtag{margin:0 0 16px;color:var(--gold);font-size:14px;line-height:1.5}
 #m-body p{margin:0 0 11px;font-size:15.5px;line-height:1.85;color:#d3ccbf}
 #m-body .q{font-size:15px}
-.mclose{position:absolute;top:8px;right:10px;z-index:3;width:40px;height:40px;border:1px solid var(--gold);background:rgba(9,8,12,.85);color:var(--gold2);font:400 26px/1 var(--sans);cursor:pointer}
+.mclose{position:absolute;top:8px;right:10px;z-index:3;width:40px;height:40px;border:1px solid var(--gold);background:rgba(9,8,12,.85);color:var(--gold2);font:400 26px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:0}
+.mclose svg{display:block;pointer-events:none}
 .mclose:hover{background:var(--gold);color:#120f08}
 body.mopen{overflow:hidden}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}.dgrid{grid-template-columns:1fr 1fr}}
