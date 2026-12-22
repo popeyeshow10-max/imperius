@@ -55,13 +55,14 @@
     activeFilter[pageKey]=val;
     var sec=document.getElementById(secId), bar=document.getElementById(barId);
     if(!sec||!bar)return;
+    var vals=String(val).split('|');
     bar.querySelectorAll('.fchip').forEach(function(b){
-      var on=b.dataset.val===val;
+      var on=b.dataset.val===val || (vals.length>1 && vals.indexOf(b.dataset.val)>=0);
       b.classList.toggle('on',on);
       b.setAttribute('aria-selected',on?'true':'false');
     });
     sec.querySelectorAll('.group').forEach(function(g){
-      g.classList.toggle('fhidden', val!=='ALL' && g.dataset.gname!==val);
+      g.classList.toggle('fhidden', val!=='ALL' && vals.indexOf(g.dataset.gname)<0);
     });
     reveal();
   }

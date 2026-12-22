@@ -234,8 +234,9 @@ body.crimson
 
 /* Faction Card Footer (Mini Avatars + Jump Link) */
 .fcard{display:flex;flex-direction:column}
-.fcard-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(var(--gold-rgb),.22);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.mini-list{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fcard-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(var(--gold-rgb),.22);display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:100%}
+.mini-list{display:flex;align-items:center;justify-content:flex-start;gap:7px 6px;flex-wrap:wrap;width:100%;min-width:0;max-width:100%}
+#factions .fcard-foot .fjump{align-self:flex-end}
 .mini-av{width:30px;height:30px;padding:0;border-radius:50%;overflow:hidden;border:1px solid rgba(var(--gold-rgb),.75);background:#0d0b09;cursor:pointer;transition:.2s;flex-shrink:0}
 .mini-av:hover{border-color:var(--gold2);transform:scale(1.12);box-shadow:0 0 10px rgba(var(--gold2-rgb),.45)}
 .mini-av img{width:100%;height:100%;object-fit:cover;object-position:center top}
