@@ -87,8 +87,8 @@
     var jmp=document.createElement('button');jmp.type='button';jmp.className='fjump';
     jmp.textContent='소속 인물 보기 ›';
     jmp.addEventListener('click',function(){
-      location.hash='people';
-      setTimeout(function(){applyFilter('people','people','people-fbar',grp);window.scrollTo({top:0,behavior:'smooth'})},20);
+      /* 등장인물 페이지로 이동하지 않고, 장소 확대 모달과 같은 방식으로 세력 소속 인물 모달을 띄운다 */
+      openFaction(fc);
     });
     foot.appendChild(list);foot.appendChild(jmp);fc.appendChild(foot);
   });
@@ -241,11 +241,13 @@
     if(!pmodal||pmodal.hidden)return;
     pmodal.hidden=true;pmodal.setAttribute('aria-hidden','true');document.body.classList.remove('popen');
     pmCurrent=null;
-    if(modal.hidden&&(!mapLb||mapLb.hidden))document.body.classList.remove('mopen');
+    if(modal.hidden&&(!mapLb||mapLb.hidden)&&(!fmodal||fmodal.hidden))document.body.classList.remove('mopen');
     if(pmLast&&pmLast.focus)pmLast.focus();
   }
   function setFromPlace(p){
     fromPlace=p||null;
+    fromFaction=null;
+    if(backBtn)backBtn.textContent='← 장소로 돌아가기';
     modal.classList.toggle('from-place',!!fromPlace);
     if(backBtn)backBtn.hidden=!fromPlace;
   }
@@ -255,7 +257,65 @@
     closeM();
     openPlace(p,true);
   }
-  if(backBtn)backBtn.addEventListener('click',backToPlace);
+  if(backBtn)backBtn.addEventListener('click',function(){if(fromFaction)backToFaction();else backToPlace()});
+
+  /* ===== 세력 소속 인물 모달: 세력 카드 → 세력 확대(소속 인물) → 인물 → 세력으로 돌아가기 ===== */
+  var fmodal=document.getElementById('fmodal'), fmLast=null, fmCurrent=null, fromFaction=null;
+  function openFaction(fc,keepFocus){
+    if(!fmodal||!fc)return;
+    fmCurrent=fc;
+    if(!keepFocus)fmLast=document.activeElement;
+    var ico=fc.querySelector('.ico'), box=document.getElementById('fm-ico');
+    box.innerHTML='';
+    if(ico)box.appendChild(ico.cloneNode(true));
+    document.getElementById('fm-name').textContent=txt(fc.querySelector('h3'));
+    var chip=document.getElementById('fm-chip'), ct=txt(fc.querySelector('.chip'));
+    chip.textContent=ct;chip.hidden=!ct;
+    var desc=document.getElementById('fm-desc');desc.innerHTML='';
+    Array.prototype.forEach.call(fc.children,function(ch){
+      if(ch.tagName==='P')desc.appendChild(ch.cloneNode(true));
+    });
+    var chips=document.getElementById('fm-chips');chips.innerHTML='';
+    (fc.getAttribute('data-chars')||'').split(',').map(function(x){return x.trim()}).filter(Boolean).forEach(function(name){
+      var card=charMap[name];if(!card)return;
+      var ci=card.querySelector('.ph img');
+      var b=document.createElement('button');b.type='button';b.className='pm-chip';
+      b.dataset.fmChar=name;b.setAttribute('aria-label',name+' 자세히 보기');
+      b.innerHTML='<img src="'+ci.getAttribute('src')+'" alt="" loading="lazy"><span><span class="pm-cn"></span><span class="pm-cf"></span></span>';
+      b.querySelector('.pm-cn').textContent=name;
+      b.querySelector('.pm-cf').textContent=txt(card.querySelector('.ph .lab'));
+      chips.appendChild(b);
+    });
+    document.getElementById('fm-rel').hidden=!chips.children.length;
+    fmodal.hidden=false;fmodal.setAttribute('aria-hidden','false');
+    document.body.classList.add('mopen');document.body.classList.add('popen');
+    fmodal.querySelector('.fdlg').scrollTop=0;
+    fmodal.querySelector('.mclose').focus();
+  }
+  function closeFaction(){
+    if(!fmodal||fmodal.hidden)return;
+    fmodal.hidden=true;fmodal.setAttribute('aria-hidden','true');document.body.classList.remove('popen');
+    fmCurrent=null;
+    if(modal.hidden&&(!pmodal||pmodal.hidden)&&(!mapLb||mapLb.hidden))document.body.classList.remove('mopen');
+    if(fmLast&&fmLast.focus)fmLast.focus();
+  }
+  function setFromFaction(fc){
+    fromFaction=fc||null;
+    if(fromFaction){
+      fromPlace=null;
+      modal.classList.add('from-place');
+      if(backBtn){backBtn.hidden=false;backBtn.textContent='← 세력으로 돌아가기'}
+    }else if(backBtn&&!fromPlace){
+      backBtn.textContent='← 장소로 돌아가기';
+    }
+  }
+  function backToFaction(){
+    if(!fromFaction)return;
+    var fc=fromFaction;
+    setFromFaction(null);
+    closeM();
+    openFaction(fc,true);
+  }
 
   /* ===== 월드맵 전체화면 확대 뷰어 ===== */
   var mapLb=document.getElementById('map-lb'), mapLbImg=document.getElementById('map-lb-img');
@@ -335,7 +395,7 @@
   function closeM(){
     if(modal.hidden)return;
     modal.hidden=true;modal.setAttribute('aria-hidden','true');
-    if(!mapLb||mapLb.hidden)document.body.classList.remove('mopen');
+    if((!mapLb||mapLb.hidden)&&(!fmodal||fmodal.hidden))document.body.classList.remove('mopen');
     if(last&&last.focus)last.focus();
   }
   var mPrev=document.getElementById('m-prev'), mNext=document.getElementById('m-next');
@@ -388,10 +448,17 @@
       if(pc){pmodal.hidden=true;pmodal.setAttribute('aria-hidden','true');document.body.classList.remove('popen');openM(pc,src);}
       return;
     }
+    var fmc=ev.target.closest('[data-fm-char]');
+    if(fmc&&fmodal&&!fmodal.hidden){
+      var fpc=charMap[fmc.getAttribute('data-fm-char')], fsrc=fmCurrent;
+      if(fpc){fmodal.hidden=true;fmodal.setAttribute('aria-hidden','true');document.body.classList.remove('popen');openM(fpc);setFromFaction(fsrc);}
+      return;
+    }
+    if(ev.target.closest('[data-fclose]')){closeFaction();return}
     if(ev.target.closest('[data-pclose]')){closePlace();return}
     var pzoom=ev.target.closest('.place-zoom');
     if(pzoom){var pel=pzoom.closest('.plc, .dcard');if(pel){openPlaceCard(pel);return}}
-    if(ev.target.closest('[data-close]')){if(fromPlace&&ev.target.closest('.mback')){backToPlace();}else{closeM();setFromPlace(null);}return}
+    if(ev.target.closest('[data-close]')){if(fromFaction&&ev.target.closest('.mback')){backToFaction();}else if(fromPlace&&ev.target.closest('.mback')){backToPlace();}else{closeM();setFromFaction(null);setFromPlace(null);}return}
     var cl=ev.target.closest('[data-char]');
     if(cl&&!modal.contains(ev.target)){
       var target=charMap[cl.getAttribute('data-char')];
@@ -402,7 +469,7 @@
     if(c&&!modal.contains(ev.target)){openM(c);return}
   });
   document.addEventListener('keydown',function(ev){
-    if(ev.key==='Escape'){if(mapLb&&!mapLb.hidden)closeLb();else if(pmodal&&!pmodal.hidden)closePlace();else if(fromPlace){backToPlace();}else closeM();return}
+    if(ev.key==='Escape'){if(mapLb&&!mapLb.hidden)closeLb();else if(pmodal&&!pmodal.hidden)closePlace();else if(fmodal&&!fmodal.hidden)closeFaction();else if(!modal.hidden&&fromFaction){backToFaction();}else if(fromPlace){backToPlace();}else closeM();return}
     if(!modal.hidden&&!fromPlace){
       if(ev.key==='ArrowLeft'){ev.preventDefault();stepM(-1);return}
       if(ev.key==='ArrowRight'){ev.preventDefault();stepM(1);return}

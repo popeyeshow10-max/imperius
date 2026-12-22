@@ -641,3 +641,21 @@ html{scrollbar-gutter:stable}
 .pz-ic svg{display:block}
 .place-zoom:hover .pz-ic,.place-zoom:focus-visible .pz-ic{opacity:1;transform:none}
 @media (hover:none){.pz-ic{opacity:.75;transform:none}}
+
+/* 세력 소속 인물 모달 (장소 확대 모달과 같은 디자인) */
+.fdlg{width:min(1040px,100%);min-width:min(760px,100%)}
+.fm-head{padding:34px 32px 0;text-align:center}
+.fm-ico .ico{display:block;width:52px;height:52px;color:var(--gold2);margin:0 auto 12px}
+.fm-head h3{margin:0 0 10px;font:700 26px/1.35 var(--serif);color:#efe6cf}
+.fm-head .chip{margin-bottom:14px}
+.fm-head .chip[hidden]{display:none}
+.fm-desc p{margin:0 0 7px;font-family:var(--serif);font-size:15.5px;line-height:1.8;color:#d6cfc1}
+.fm-desc p:last-child{margin-bottom:0}
+.fm-rel-wrap{padding-top:4px}
+.fm-rel-wrap .pm-rel{margin-top:18px}
+@media (max-width:860px){
+  .fdlg{width:100%;min-width:0}
+  .fm-head{padding:30px 16px 0}
+  .fm-head h3{font-size:22px}
+  .fm-desc p{font-size:14.5px}
+}

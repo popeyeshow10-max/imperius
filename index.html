@@ -13,7 +13,7 @@
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="assets/gate-door-l.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/gate-door-r.webp" type="image/webp">
-<link rel="stylesheet" href="assets/style.css?v=1257">
+<link rel="stylesheet" href="assets/style.css?v=1258">
 <script>/* v1251 입장 게이트: 같은 세션에서 이미 입장했으면 게이트를 그리지 않음 */
 (function(){var e=false;try{e=sessionStorage.getItem('imperius-entered')==='1';}catch(_){}
 document.documentElement.className+=(e?' imp-entered':' imp-gate-lock');})();
@@ -375,6 +375,25 @@ document.documentElement.className+=(e?' imp-entered':' imp-gate-lock');})();
   </div>
 </div>
 
+<div class="pmodal fmodal" id="fmodal" hidden aria-hidden="true">
+  <div class="mback" data-fclose></div>
+  <div class="pdlg fdlg" role="dialog" aria-modal="true" aria-labelledby="fm-name">
+    <button class="mclose" type="button" data-fclose aria-label="닫기"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div class="fm-head">
+      <div class="fm-ico" id="fm-ico" aria-hidden="true"></div>
+      <h3 id="fm-name"></h3>
+      <span class="chip" id="fm-chip"></span>
+      <div class="fm-desc" id="fm-desc"></div>
+    </div>
+    <div class="pm-info fm-rel-wrap">
+      <div class="pm-rel" id="fm-rel">
+        <span class="pm-rel-lab">소속 인물</span>
+        <div class="pm-chips" id="fm-chips"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="map-lb" id="map-lb" hidden aria-hidden="true">
   <div class="mback" data-lb-close></div>
   <div class="map-lb-in" role="dialog" aria-modal="true" aria-label="탈베르 월드맵 크게 보기">
@@ -389,6 +408,6 @@ document.documentElement.className+=(e?' imp-entered':' imp-gate-lock');})();
   <button type="button" class="fab fab-bgm" id="fab-bgm" aria-pressed="false" aria-label="배경음악 켜기 또는 끄기"><span class="bgm-ic" aria-hidden="true">♪</span><span class="bgm-txt">BGM OFF</span></button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="assets/app.js?v=1225"></script>
+<script src="assets/app.js?v=1226"></script>
 </body>
 </html>
