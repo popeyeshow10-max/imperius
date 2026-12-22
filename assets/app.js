@@ -175,7 +175,7 @@
     return hit[0]||null;
   }
   function placeData(p){
-    var el=findPlace(p);
+    var el=(p&&p.el)||findPlace(p);
     if(!el)return null;
     var im=el.querySelector('img');
     var d={img:im.getAttribute('src'),alt:im.alt,chars:[],desc:[]};
@@ -194,6 +194,21 @@
     });
     return d;
   }
+  /* 장소 카드 이미지 → 같은 장소 스포트라이트 모달 */
+  function openPlaceCard(el){
+    var im=el.querySelector('img');
+    openPlace({el:el,place:im?im.alt:'',t:im?im.alt:'',c:''});
+  }
+  document.querySelectorAll('.plc .frame, .dcard .dimg').forEach(function(fr){
+    var im=fr.querySelector('img'); if(!im)return;
+    fr.classList.add('place-zoom');
+    fr.setAttribute('tabindex','0');fr.setAttribute('role','button');
+    fr.setAttribute('aria-label',im.alt+' 크게 보기');
+    var ic=document.createElement('span');ic.className='pz-ic';ic.setAttribute('aria-hidden','true');
+    ic.innerHTML='<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 1.5H12.5V5.5M12.5 1.5L8 6M5.5 12.5H1.5V8.5M1.5 12.5L6 8"/></svg>';
+    fr.appendChild(ic);
+  });
+
   function openPlace(p,keepFocus){
     var d=placeData(p);
     if(!d||!pmodal){ if(charMap[p.c])openM(charMap[p.c]); return; }
@@ -373,6 +388,8 @@
       return;
     }
     if(ev.target.closest('[data-pclose]')){closePlace();return}
+    var pzoom=ev.target.closest('.place-zoom');
+    if(pzoom){var pel=pzoom.closest('.plc, .dcard');if(pel){openPlaceCard(pel);return}}
     if(ev.target.closest('[data-close]')){if(fromPlace&&ev.target.closest('.mback')){backToPlace();}else{closeM();setFromPlace(null);}return}
     var cl=ev.target.closest('[data-char]');
     if(cl&&!modal.contains(ev.target)){
@@ -388,6 +405,10 @@
     if(!modal.hidden&&!fromPlace){
       if(ev.key==='ArrowLeft'){ev.preventDefault();stepM(-1);return}
       if(ev.key==='ArrowRight'){ev.preventDefault();stepM(1);return}
+    }
+    if((ev.key==='Enter'||ev.key===' ')&&document.activeElement&&document.activeElement.classList.contains('place-zoom')){
+      var kpel=document.activeElement.closest('.plc, .dcard');
+      if(kpel){ev.preventDefault();openPlaceCard(kpel);return}
     }
     if((ev.key==='Enter'||ev.key===' ')&&document.activeElement&&document.activeElement.classList.contains('pcard')){
       ev.preventDefault();openM(document.activeElement);

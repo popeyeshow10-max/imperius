@@ -627,3 +627,16 @@ html.imp-gate-done .hero-bg,html.imp-gate-done #hero-canvas,html.imp-gate-done .
   html.imp-gate-lock .hero-bg,html.imp-gate-lock #hero-canvas,html.imp-gate-lock .hero-in{
     transition:transform 1.35s cubic-bezier(.22,.7,.3,1) .65s,filter 1.35s ease .6s!important}
 }
+
+
+/* 장소 카드 이미지 클릭 → 확대 + 관련 인물 */
+html{scrollbar-gutter:stable}
+.place-zoom{cursor:pointer}
+.place-zoom img{transition:transform .45s ease,filter .35s ease}
+.place-zoom:hover img,.place-zoom:focus-visible img{transform:scale(1.035);filter:brightness(1.08)}
+.place-zoom:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.plc .place-zoom:hover,.dcard .place-zoom:hover{border-color:var(--gold2)}
+.pz-ic{position:absolute;right:12px;top:10px;z-index:4;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(var(--gold-rgb),.8);background:rgba(9,8,12,.78);color:var(--gold2);opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+.pz-ic svg{display:block}
+.place-zoom:hover .pz-ic,.place-zoom:focus-visible .pz-ic{opacity:1;transform:none}
+@media (hover:none){.pz-ic{opacity:.75;transform:none}}
